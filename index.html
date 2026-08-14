@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#160f06">
+<title>Lacrado</title>
+<!--
+  PÁGINA DE LACRE
+  Sobe primeiro, só para fixar o endereço e poder imprimir o QR code.
+  Não diz nada sobre a história, não tem nome de ninguém, e quem escanear
+  vê algo que parece claramente proposital, não um site quebrado.
+  Depois é só substituir este arquivo pelo index.html do livro.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:radial-gradient(ellipse 80% 55% at 50% 42%, #3a2a15 0%, #221608 55%, #100a04 100%);
+  color:#e0b356;font-family:'EB Garamond',Georgia,serif;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:28px;overflow:hidden;
+}
+.wrap{max-width:340px}
+.seal{
+  width:132px;height:132px;margin:0 auto 34px;border-radius:50%;position:relative;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.30), transparent 55%),
+    radial-gradient(circle at 68% 76%, rgba(0,0,0,.42), transparent 58%),
+    linear-gradient(150deg,#b8351f 0%,#8d2414 55%,#6d1a0e 100%);
+  box-shadow:0 0 0 3px rgba(192,141,46,.5), 0 0 0 5px rgba(120,85,35,.35),
+             0 12px 30px rgba(0,0,0,.6), inset 0 0 22px rgba(60,12,4,.55);
+  display:flex;align-items:center;justify-content:center;
+  animation:breathe 5.5s ease-in-out infinite;
+}
+/* borda irregular, como cera derramada de verdade */
+.seal::before{
+  content:"";position:absolute;inset:-5px;border-radius:48% 52% 51% 49% / 50% 48% 52% 50%;
+  background:linear-gradient(150deg,rgba(184,53,31,.55),rgba(109,26,14,.55));
+  z-index:-1;filter:blur(1.5px);
+}
+.seal span{font-family:'Uncial Antiqua',serif;font-size:44px;color:#f0cf8e;
+  text-shadow:0 2px 4px rgba(60,12,4,.8);line-height:1}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+h1{font-family:'Uncial Antiqua',serif;font-weight:400;font-size:21px;
+   line-height:1.45;color:#d8a955;margin-bottom:16px}
+p{font-size:15.5px;line-height:1.65;color:rgba(224,179,86,.62);font-style:italic}
+.mark{margin-top:38px;font-family:'Uncial Antiqua',serif;font-size:10.5px;
+  letter-spacing:.34em;color:rgba(192,141,46,.42)}
+.mote{position:fixed;border-radius:50%;background:#e8c98a;pointer-events:none;
+  opacity:0;animation:drift linear infinite}
+@keyframes drift{0%{opacity:0;transform:translateY(16px)}
+  20%{opacity:.45}75%{opacity:.3}100%{opacity:0;transform:translateY(-52px)}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="seal"><span>✦</span></div>
+    <h1>Este livro<br>ainda está lacrado</h1>
+    <p>O selo se rompe no dia certo,<br>e não antes dele.</p>
+    <div class="mark">VOLTE NA HORA</div>
+  </div>
+<script>
+for(let i=0;i<16;i++){
+  const d=document.createElement('div'); d.className='mote';
+  const s=1+Math.random()*2;
+  d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;`+
+    `animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;
+  document.body.appendChild(d);
+}
+</script>
+</body>
+</html>
