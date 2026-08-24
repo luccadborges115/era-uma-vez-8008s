@@ -2,77 +2,1508 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#160f06">
-<title>Lacrado</title>
-<!--
-  PÁGINA DE LACRE
-  Sobe primeiro, só para fixar o endereço e poder imprimir o QR code.
-  Não diz nada sobre a história, não tem nome de ninguém, e quem escanear
-  vê algo que parece claramente proposital, não um site quebrado.
-  Depois é só substituir este arquivo pelo index.html do livro.
--->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Crônica dos Dois Caranguejos</title>
+<meta property="og:title" content="Crônica dos Dois Caranguejos">
+<meta property="og:description" content="Um livro com tiragem de um exemplar.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{
-  background:radial-gradient(ellipse 80% 55% at 50% 42%, #3a2a15 0%, #221608 55%, #100a04 100%);
-  color:#e0b356;font-family:'EB Garamond',Georgia,serif;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:28px;overflow:hidden;
-}
-.wrap{max-width:340px}
-.seal{
-  width:132px;height:132px;margin:0 auto 34px;border-radius:50%;position:relative;
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255,255,255,.30), transparent 55%),
-    radial-gradient(circle at 68% 76%, rgba(0,0,0,.42), transparent 58%),
-    linear-gradient(150deg,#b8351f 0%,#8d2414 55%,#6d1a0e 100%);
-  box-shadow:0 0 0 3px rgba(192,141,46,.5), 0 0 0 5px rgba(120,85,35,.35),
-             0 12px 30px rgba(0,0,0,.6), inset 0 0 22px rgba(60,12,4,.55);
-  display:flex;align-items:center;justify-content:center;
-  animation:breathe 5.5s ease-in-out infinite;
-}
-/* borda irregular, como cera derramada de verdade */
-.seal::before{
-  content:"";position:absolute;inset:-5px;border-radius:48% 52% 51% 49% / 50% 48% 52% 50%;
-  background:linear-gradient(150deg,rgba(184,53,31,.55),rgba(109,26,14,.55));
-  z-index:-1;filter:blur(1.5px);
-}
-.seal span{font-family:'Uncial Antiqua',serif;font-size:44px;color:#f0cf8e;
-  text-shadow:0 2px 4px rgba(60,12,4,.8);line-height:1}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
-h1{font-family:'Uncial Antiqua',serif;font-weight:400;font-size:21px;
-   line-height:1.45;color:#d8a955;margin-bottom:16px}
-p{font-size:15.5px;line-height:1.65;color:rgba(224,179,86,.62);font-style:italic}
-.mark{margin-top:38px;font-family:'Uncial Antiqua',serif;font-size:10.5px;
-  letter-spacing:.34em;color:rgba(192,141,46,.42)}
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   CRÔNICA DOS DOIS CARANGUEJOS · tiragem de 1 exemplar
+
+   PARA EDITAR O TEXTO: role até o fim do arquivo. Cada página é um
+   bloco ARTICLE, numerado em comentário, na ordem em que aparecem.
+
+   PARA TROCAR FOTOS: coloque os arquivos em assets/fotos/ com os nomes
+   que estão nos src. Abra o endereço com ?edit no fim para ver, em
+   cada moldura vazia, o nome de arquivo que ela espera.
+
+   AJUSTES DO EFEITO: constante T, no começo do bloco de programação.
+
+   REGRA DE ESTILO DESTE LIVRO: nenhum travessão em nenhuma linha,
+   exceto para marcar fala. Ao editar, mantenha.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --parch:#efe0bd; --parch-2:#e2cd9f; --parch-3:#d4bb86;
+  --ink:#4a3520;   --ink-2:#6b5236;
+  --red:#a8321e;   --red-d:#7d2314;
+  --gold:#c08d2e;  --gold-l:#e0b356;  --gold-ink:#6f4a10;
+  --blue:#2c4c86;  --blue-d:#1d3159;
+  --green:#3c6b45; --green-d:#22432b;
+  --fs:17px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  background:radial-gradient(ellipse 80% 55% at 50% 40%, #3a2a15 0%, #221608 55%, #100a04 100%);
+  font-family:'EB Garamond',Georgia,serif; color:var(--ink);
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  touch-action:none;-webkit-user-select:none;user-select:none;
+}
 .mote{position:fixed;border-radius:50%;background:#e8c98a;pointer-events:none;
-  opacity:0;animation:drift linear infinite}
-@keyframes drift{0%{opacity:0;transform:translateY(16px)}
-  20%{opacity:.45}75%{opacity:.3}100%{opacity:0;transform:translateY(-52px)}}
+  opacity:0;animation:drift linear infinite;z-index:1}
+@keyframes drift{0%{opacity:0;transform:translateY(14px) scale(.7)}
+  18%{opacity:.5}75%{opacity:.35}100%{opacity:0;transform:translateY(-46px) scale(1.15)}}
+
+/* ═══ O LIVRO ═══ */
+#book{position:relative;width:min(94%, 430px);height:min(82%, 720px);
+  perspective:1600px;-webkit-perspective:1600px;perspective-origin:50% 50%;cursor:grab}
+#book:active{cursor:grabbing}
+#book::before{
+  content:"";position:absolute;inset:0;border-radius:3px 9px 9px 3px;
+  background:linear-gradient(90deg,#b39a6e,#cbb488 40%,#e3d0a8);
+  box-shadow:3px 0 0 -.5px #c9b184, 6px 0 0 -1px #bfa678, 9px 0 0 -1.5px #b39a6e,
+    12px 0 0 -2px #a68d64, 15px 0 0 -3px #9c8258,
+    0 26px 60px rgba(0,0,0,.72), 0 8px 22px rgba(0,0,0,.5);
+  transform:translateZ(-6px);
+}
+.leaf{position:absolute;inset:0;border-radius:3px 9px 9px 3px;overflow:hidden;
+      transform:translateZ(0);will-change:transform}
+.leaf.under{z-index:1} .leaf.top{z-index:2}
+
+/* ═══ PERGAMINHO ═══ */
+.sheet{position:absolute;inset:0;overflow:hidden;
+  background:
+    radial-gradient(ellipse 38% 24% at 82% 12%, rgba(150,105,45,.20), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 14% 78%, rgba(140,95,40,.17), transparent 72%),
+    radial-gradient(ellipse 22% 16% at 55% 46%, rgba(120,80,35,.10), transparent 75%),
+    radial-gradient(ellipse 92% 92% at 50% 50%, transparent 42%, rgba(112,76,30,.30) 88%, rgba(80,50,18,.48) 100%),
+    linear-gradient(90deg, rgba(90,60,25,.40) 0%, rgba(120,85,40,.14) 4%, transparent 12%),
+    linear-gradient(160deg, var(--parch) 0%, var(--parch-2) 62%, var(--parch-3) 100%)}
+/* o escurecimento do grão vem no alfa do próprio SVG, sem blend mode, para a
+   folha parada e a folha dobrando ficarem exatamente da mesma cor */
+.sheet::before{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.38;
+  background-size:200px 200px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0 0.07  0.34 0.34 0.34 0 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>")}
+.sheet::after{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.34;
+  background-size:420px 420px, auto;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='b' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='3' seed='7'/><feColorMatrix type='matrix' values='0 0 0 0 0.31  0 0 0 0 0.21  0 0 0 0 0.09  0.18 0.18 0.18 0 -0.09'/></filter><rect width='400' height='400' filter='url(%23b)'/></svg>"),
+    repeating-linear-gradient(90deg, rgba(255,252,240,.055) 0 1px, rgba(112,80,34,.03) 1px 2px, transparent 2px 27px)}
+
+/* ═══ A CAPA DE COURO ═══
+   A primeira página não é pergaminho. É couro escuro, com grão, poros e
+   desgaste nas quinas, dourado gravado por cima. A ideia é que a pessoa
+   abra o QR e veja um objeto fechado, não uma página de texto. */
+.sheet.leather{
+  background:
+    radial-gradient(ellipse 62% 52% at 48% 34%, rgba(138,82,40,.42), transparent 72%),
+    radial-gradient(ellipse 40% 30% at 84% 82%, rgba(150,92,46,.20), transparent 70%),
+    radial-gradient(ellipse 96% 96% at 50% 50%, transparent 34%, rgba(0,0,0,.42) 82%, rgba(0,0,0,.66) 100%),
+    linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.14) 5%, transparent 13%),
+    linear-gradient(155deg,#54301b 0%,#3d2214 52%,#291509 100%);
+}
+/* poro do couro: dois ruídos em escalas diferentes, sem blend mode, para a
+   capa dobrando ficar idêntica à capa parada */
+.sheet.leather::before{
+  opacity:.62;background-size:150px 150px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='lg' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='5' stitchTiles='stitch' seed='3'/><feColorMatrix type='matrix' values='0 0 0 0 0.06  0 0 0 0 0.03  0 0 0 0 0.01  0.42 0.42 0.42 0 -0.10'/></filter><rect width='220' height='220' filter='url(%23lg)'/></svg>");
+}
+.sheet.leather::after{
+  opacity:.5;background-size:330px 330px, auto;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='330' height='330'><filter id='lm' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4' seed='11'/><feColorMatrix type='matrix' values='0 0 0 0 0.72  0 0 0 0 0.50  0 0 0 0 0.26  0.26 0.26 0.26 0 -0.11'/></filter><rect width='330' height='330' filter='url(%23lm)'/></svg>"),
+    none;
+}
+/* filetes gravados: moldura dupla em ouro afundada no couro */
+.tool{position:absolute;inset:13px;z-index:4;border-radius:2px;
+  border:2px solid rgba(214,168,86,.78);
+  box-shadow:
+    0 1px 0 rgba(255,224,160,.20),
+    0 0 0 1px rgba(0,0,0,.55),
+    inset 0 0 0 1px rgba(0,0,0,.5),
+    inset 0 0 0 5px rgba(0,0,0,.16),
+    inset 0 0 0 6px rgba(214,168,86,.5),
+    inset 0 0 26px rgba(0,0,0,.34);
+}
+.corner{position:absolute;width:30px;height:30px;z-index:5;opacity:.85;
+  background-repeat:no-repeat;background-size:100% 100%;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='none' stroke='%23d6a856' stroke-width='2.4' stroke-linecap='round'><path d='M4 22 C4 11, 11 4, 22 4'/><path d='M9 26 C9 16, 16 9, 26 9'/><path d='M22 4 C26 8, 26 12, 22 15 C18 12, 18 8, 22 4'/></g><circle cx='6' cy='6' r='2.6' fill='%23d6a856'/></svg>")}
+.corner.tl{left:20px;top:20px}
+.corner.tr{right:20px;top:20px;transform:scaleX(-1)}
+.corner.bl{left:20px;bottom:20px;transform:scaleY(-1)}
+.corner.br{right:20px;bottom:20px;transform:scale(-1,-1)}
+
+.body.cover{padding:44px 30px}
+.body.cover .rule3{font-family:'Uncial Antiqua',serif;font-size:12px;
+  letter-spacing:.5em;color:rgba(214,168,86,.6);text-align:center;margin-bottom:16px}
+.body.cover h1{
+  font-size:calc(var(--fs)*2.0);line-height:1.12;letter-spacing:.005em;
+  color:#dcae5c;text-shadow:none;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.75)) drop-shadow(0 0 12px rgba(224,170,80,.22));
+}
+/* folha de ouro de verdade: degradê recortado na letra */
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .body.cover h1{
+    background-image:linear-gradient(178deg,#f7e2ab 0%,#d8a955 34%,#9a6a1d 56%,#c99433 70%,#f2d69a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+}
+.crest{width:58px;height:70px;margin:18px auto 14px;background-repeat:no-repeat;
+  background-size:100% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'><path d='M7 5 H93 V68 C93 95, 50 115, 50 115 C50 115, 7 95, 7 68 Z' fill='%238d2414' stroke='%23d6a856' stroke-width='4'/><circle cx='36' cy='36' r='7' fill='%23eec982'/><circle cx='64' cy='36' r='7' fill='%23eec982'/><path d='M15 62 q8.75 -9 17.5 0 t17.5 0 t17.5 0 t17.5 0' fill='none' stroke='%23eec982' stroke-width='4.4' stroke-linecap='round'/><path d='M15 76 q8.75 -9 17.5 0 t17.5 0 t17.5 0 t17.5 0' fill='none' stroke='%23eec982' stroke-width='3.4' stroke-linecap='round' opacity='0.68'/></svg>")}
+.body.cover p{color:rgba(226,190,133,.78);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.body.cover .tir{font-family:'Uncial Antiqua',serif;color:rgba(214,168,86,.72);
+  letter-spacing:.1em}
+
+/* ═══ CONTEÚDO ═══ */
+.body{position:absolute;inset:0;padding:30px 25px 40px 29px;overflow:hidden;
+      display:flex;flex-direction:column;z-index:3}
+.body.mid{justify-content:center;text-align:center}
+
+.band{position:absolute;left:0;right:0;height:18px;z-index:4;opacity:.94;
+  background-repeat:repeat-x;background-size:auto 18px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='76' height='18' viewBox='0 0 76 19'><rect width='76' height='19' fill='%23a8321e'/><rect width='76' height='1.6' fill='%23c08d2e'/><rect y='17.4' width='76' height='1.6' fill='%23c08d2e'/><path d='M19 3.2 L24.8 9.5 L19 15.8 L13.2 9.5 Z' fill='%23e0b356'/><path d='M19 5.8 L22.2 9.5 L19 13.2 L15.8 9.5 Z' fill='%23a8321e'/><rect x='51' y='4.5' width='10' height='10' fill='%232c4c86' transform='rotate(45 56 9.5)'/><rect x='53.5' y='7' width='5' height='5' fill='%23e0b356' transform='rotate(45 56 9.5)'/><circle cx='38' cy='9.5' r='1.7' fill='%23e0b356'/><circle cx='0' cy='9.5' r='1.7' fill='%23e0b356'/><circle cx='76' cy='9.5' r='1.7' fill='%23e0b356'/></svg>");
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.22))}
+.band.t{top:8px} .band.b{bottom:8px}
+.rule{position:absolute;top:8px;bottom:8px;width:2px;z-index:4;opacity:.5;
+  background:linear-gradient(180deg,var(--gold) 0%, rgba(192,141,46,.3) 50%, var(--gold) 100%)}
+.rule.l{left:8px} .rule.r{right:8px}
+
+h1{font-family:'Uncial Antiqua',serif;font-weight:400;
+   font-size:calc(var(--fs) * 2.35);line-height:1.02;color:var(--red);text-align:center;
+   text-shadow:0 1px 0 rgba(255,248,225,.7), 0 2px 3px rgba(90,55,20,.22)}
+h2{font-family:'Uncial Antiqua',serif;font-weight:400;
+   font-size:calc(var(--fs) * 1.13);line-height:1.2;color:var(--red);text-align:center;
+   margin-bottom:3px;text-shadow:0 1px 0 rgba(255,248,225,.65)}
+.kicker{font-family:'Uncial Antiqua',serif;font-size:calc(var(--fs) * .56);
+   letter-spacing:.24em;color:var(--gold-ink);text-align:center;text-transform:uppercase;
+   margin-bottom:8px}
+p{font-size:var(--fs);line-height:1.54;margin-bottom:.6em;text-align:justify;
+  hyphens:auto;-webkit-hyphens:auto;text-shadow:0 1px 0 rgba(255,250,232,.5)}
+p.c{text-align:center}
+p.sm{font-size:calc(var(--fs) * .92);color:var(--ink-2)}
+em{font-style:italic;color:var(--ink-2)}
+b.r{font-family:'Uncial Antiqua',serif;font-weight:400;color:var(--red);font-size:.92em}
+b.b{font-family:'Uncial Antiqua',serif;font-weight:400;color:var(--blue);font-size:.92em}
+b.g{font-family:'Uncial Antiqua',serif;font-weight:400;color:var(--gold-ink);font-size:.92em}
+b.v{font-family:'Uncial Antiqua',serif;font-weight:400;color:var(--green);font-size:.92em}
+
+/* ═══ CAPITULAR ILUMINADA ═══
+   Cada capítulo abre com uma. Quatro camadas empilhadas: o campo colorido,
+   a filigrana de vinhas em ouro, a moldura dupla e a letra em pergaminho
+   claro. É o mesmo princípio das iniciais de manuscrito de verdade. */
+.cap{
+  float:left;position:relative;
+  width:calc(var(--fs) * 3.75);height:calc(var(--fs) * 3.75);
+  margin:4px 11px 2px 0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Uncial Antiqua',serif;font-size:calc(var(--fs) * 2.0);line-height:1;
+  color:#fbf0d2;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='none' stroke='%23f0dba6' stroke-width='2.6' stroke-linecap='round' opacity='0.62'><path d='M11 84 C 23 63, 15 45, 30 34 C 41 26, 54 32, 51 45 C 49 55, 34 57, 32 45 C 31 38, 39 33, 44 39'/><path d='M89 16 C 77 37, 85 55, 70 66 C 59 74, 46 68, 49 55 C 51 45, 66 43, 68 55 C 69 62, 61 67, 56 61'/><path d='M10 20 C 25 24, 31 31, 29 42'/><path d='M90 80 C 75 76, 69 69, 71 58'/><path d='M50 8 C 44 14, 44 20, 50 24 C 56 20, 56 14, 50 8'/><path d='M50 92 C 44 86, 44 80, 50 76 C 56 80, 56 86, 50 92'/></g><g fill='%23f0dba6' opacity='0.5'><circle cx='13' cy='13' r='3.2'/><circle cx='87' cy='87' r='3.2'/><circle cx='87' cy='13' r='3.2'/><circle cx='13' cy='87' r='3.2'/></g></svg>"),
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.26), transparent 62%),
+    linear-gradient(145deg,var(--blue) 0%, var(--blue-d) 100%);
+  background-size:100% 100%, 100% 100%, 100% 100%;
+  border:2px solid var(--gold);
+  box-shadow:0 0 0 1px rgba(120,85,35,.55), 0 0 0 3px rgba(224,179,86,.28),
+             2px 3px 7px rgba(80,50,18,.34), inset 0 0 14px rgba(0,0,0,.34);
+  text-shadow:0 1px 2px rgba(0,0,0,.6), 0 0 9px rgba(255,220,140,.4);
+}
+.cap.red  {background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='none' stroke='%23f5e3b4' stroke-width='2.6' stroke-linecap='round' opacity='0.6'><path d='M11 84 C 23 63, 15 45, 30 34 C 41 26, 54 32, 51 45 C 49 55, 34 57, 32 45 C 31 38, 39 33, 44 39'/><path d='M89 16 C 77 37, 85 55, 70 66 C 59 74, 46 68, 49 55 C 51 45, 66 43, 68 55 C 69 62, 61 67, 56 61'/><path d='M10 20 C 25 24, 31 31, 29 42'/><path d='M90 80 C 75 76, 69 69, 71 58'/><path d='M50 8 C 44 14, 44 20, 50 24 C 56 20, 56 14, 50 8'/><path d='M50 92 C 44 86, 44 80, 50 76 C 56 80, 56 86, 50 92'/></g><g fill='%23f5e3b4' opacity='0.5'><circle cx='13' cy='13' r='3.2'/><circle cx='87' cy='87' r='3.2'/><circle cx='87' cy='13' r='3.2'/><circle cx='13' cy='87' r='3.2'/></g></svg>"),
+   radial-gradient(circle at 32% 26%, rgba(255,255,255,.24), transparent 62%),
+   linear-gradient(145deg,var(--red) 0%, var(--red-d) 100%)}
+.cap.green{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='none' stroke='%23f2e2ae' stroke-width='2.6' stroke-linecap='round' opacity='0.6'><path d='M11 84 C 23 63, 15 45, 30 34 C 41 26, 54 32, 51 45 C 49 55, 34 57, 32 45 C 31 38, 39 33, 44 39'/><path d='M89 16 C 77 37, 85 55, 70 66 C 59 74, 46 68, 49 55 C 51 45, 66 43, 68 55 C 69 62, 61 67, 56 61'/><path d='M10 20 C 25 24, 31 31, 29 42'/><path d='M90 80 C 75 76, 69 69, 71 58'/><path d='M50 8 C 44 14, 44 20, 50 24 C 56 20, 56 14, 50 8'/><path d='M50 92 C 44 86, 44 80, 50 76 C 56 80, 56 86, 50 92'/></g><g fill='%23f2e2ae' opacity='0.5'><circle cx='13' cy='13' r='3.2'/><circle cx='87' cy='87' r='3.2'/><circle cx='87' cy='13' r='3.2'/><circle cx='13' cy='87' r='3.2'/></g></svg>"),
+   radial-gradient(circle at 32% 26%, rgba(255,255,255,.24), transparent 62%),
+   linear-gradient(145deg,var(--green) 0%, var(--green-d) 100%)}
+.cap.gold {background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='none' stroke='%23fff4d2' stroke-width='2.6' stroke-linecap='round' opacity='0.55'><path d='M11 84 C 23 63, 15 45, 30 34 C 41 26, 54 32, 51 45 C 49 55, 34 57, 32 45 C 31 38, 39 33, 44 39'/><path d='M89 16 C 77 37, 85 55, 70 66 C 59 74, 46 68, 49 55 C 51 45, 66 43, 68 55 C 69 62, 61 67, 56 61'/><path d='M10 20 C 25 24, 31 31, 29 42'/><path d='M90 80 C 75 76, 69 69, 71 58'/><path d='M50 8 C 44 14, 44 20, 50 24 C 56 20, 56 14, 50 8'/><path d='M50 92 C 44 86, 44 80, 50 76 C 56 80, 56 86, 50 92'/></g><g fill='%23fff4d2' opacity='0.5'><circle cx='13' cy='13' r='3.2'/><circle cx='87' cy='87' r='3.2'/><circle cx='87' cy='13' r='3.2'/><circle cx='13' cy='87' r='3.2'/></g></svg>"),
+   radial-gradient(circle at 32% 26%, rgba(255,255,255,.3), transparent 62%),
+   linear-gradient(145deg,#b8862a 0%, #7d5310 100%)}
+
+/* ═══ MOLDURAS ═══
+   A moldura tem PROPORÇÃO FIXA, igual à da foto original, então o
+   object-fit:cover não corta nada. Antes ela esticava para preencher o
+   espaço que sobrava da página, virava um retângulo achatado qualquer, e
+   comia mais da metade da imagem.
+
+   A largura é em "em" e não em porcentagem: quando o auto-ajuste diminui o
+   corpo do texto numa página apertada, a foto encolhe junto e na mesma
+   proporção, em vez de espremer o texto contra a borda. */
+.plate{
+  --ar: 3/4;                        /* trocado por página, conforme a foto */
+  position:relative;margin:8px auto 10px;flex:0 0 auto;
+  width:min(76%, 12.3em);
+  border:2px solid var(--gold);padding:5px;background:rgba(206,178,124,.4);
+  box-shadow:0 0 0 1px rgba(120,85,35,.5), 2px 3px 9px rgba(80,50,18,.3)}
+.plate .win2{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ar);
+  background:linear-gradient(150deg,#d9c193,#c2a778)}
+.plate::before,.plate::after{content:"";position:absolute;width:9px;height:9px;
+  background:var(--red);border:1px solid var(--gold);transform:rotate(45deg)}
+.plate::before{left:-6px;top:50%;margin-top:-5px}
+.plate::after{right:-6px;top:50%;margin-top:-5px}
+
+/* proporções */
+.plate.paisagem{--ar:4/3;width:min(94%, 16.2em)}
+.plate.quadrada{--ar:1/1;width:min(70%, 11.3em)}
+
+/* formatos, para nenhuma página repetir a anterior */
+.plate.arco,   .plate.arco .win2   {border-radius:50% 50% 4px 4px / 32% 32% 4px 4px}
+.plate.oval,   .plate.oval .win2   {border-radius:50%}
+.plate.chanfro,.plate.chanfro .win2{clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,
+  100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}
+.plate.oval::before,.plate.oval::after,
+.plate.chanfro::before,.plate.chanfro::after{display:none}
+
+.plate img{width:100%;height:100%;object-fit:cover;display:block;
+  filter:sepia(.14) saturate(.96) contrast(1.03)}
+/* assentamento no pergaminho: só uma vinheta suave nas quinas, sem lavagem
+   chapada por cima da imagem inteira */
+.plate .win2::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 14px rgba(74,46,14,.30), inset 0 0 3px rgba(74,46,14,.35)}
+/* foto noturna: o véu quente e a vinheta que assentam as fotas claras no
+   pergaminho afogariam uma foto escura. Aqui eles quase somem. */
+.plate.noturna .win2::after{box-shadow:inset 0 0 3px rgba(74,46,14,.3)}
+.plate.noturna img{filter:sepia(.06) saturate(1.06) contrast(1.02) brightness(1.05)}
+.plate.empty .win2{background:
+  repeating-linear-gradient(45deg, rgba(168,50,30,.13) 0 9px, transparent 9px 18px),
+  radial-gradient(circle at 50% 50%, rgba(44,76,134,.2), transparent 62%),
+  linear-gradient(150deg,#dcc59a,#c9ad7e)}
+.plate.empty .win2::before{content:"";position:absolute;inset:16%;
+  border:1.5px solid rgba(192,141,46,.7);transform:rotate(45deg);
+  background:radial-gradient(circle at 50% 50%, rgba(192,141,46,.28), transparent 70%)}
+.plate .tag{display:none}
+body.edit .plate.empty .tag{display:block;position:absolute;inset:auto 0 4px 0;
+  text-align:center;font:10px ui-monospace,monospace;color:#5a3f1c;z-index:2}
+
+.folio{position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:4;
+  font-family:'Uncial Antiqua',serif;font-size:calc(var(--fs) * .55);
+  letter-spacing:.2em;color:rgba(96,66,24,.88)}
+
+/* ═══ MECÂNICA DA VIRADA ═══ */
+#flipper{position:absolute;inset:0;z-index:6;pointer-events:none;display:none;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+#flipper.on{display:block}
+.strip{position:absolute;top:0;left:0;height:100%;transform-origin:0 50%;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* o verso é papel e nada mais: sem cópia espelhada, que era o que criava
+   listras visíveis nas emendas no fim da virada */
+.face.back{transform:rotateY(180deg);background-color:#e3d0a7;background-size:200px 200px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='v' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0 0.07  0.20 0.20 0.20 0 0'/></filter><rect width='260' height='260' filter='url(%23v)'/></svg>")}
+.clip{position:absolute;inset:0;overflow:hidden}
+.win{position:absolute;top:0;left:0;height:100%;will-change:transform}
+.shade{position:absolute;top:0;bottom:0;left:0;pointer-events:none}
+#cast{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+  border-radius:3px 9px 9px 3px;overflow:hidden}
+#cast i{position:absolute;inset:0;display:block}
+
+/* ═══ INTERFACE ═══ */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:20}
+#sound{position:absolute;top:calc(12px + env(safe-area-inset-top));
+  right:calc(12px + env(safe-area-inset-right));
+  width:42px;height:42px;border-radius:50%;pointer-events:auto;cursor:pointer;
+  background:rgba(28,18,8,.55);border:1px solid rgba(224,179,86,.5);
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  transition:opacity .3s, transform .18s}
+#sound:active{transform:scale(.92)}
+#sound svg{width:19px;height:19px;fill:none;stroke:#e0b356;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+#sound .off{display:none}
+#sound.muted .on{display:none}
+#sound.muted .off{display:block}
+#sound.muted svg{stroke:rgba(224,179,86,.5)}
+#hint{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));
+  text-align:center;font-family:'Uncial Antiqua',serif;font-size:10.5px;
+  letter-spacing:.2em;color:rgba(224,179,86,.8);
+  animation:pulse 2.8s ease-in-out infinite;transition:opacity .6s}
+@keyframes pulse{0%,100%{opacity:.32}50%{opacity:.92}}
+#hint.gone{opacity:0}
+#bar{position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:linear-gradient(90deg,rgba(192,141,46,.35),var(--gold-l));
+  transition:width .45s cubic-bezier(.3,.8,.4,1)}
+#veil{position:fixed;inset:0;z-index:40;background:#100a04;
+  display:flex;align-items:center;justify-content:center;transition:opacity 1.1s ease .15s}
+#veil.gone{opacity:0;pointer-events:none}
+#veil span{font-family:'Uncial Antiqua',serif;color:#c08d2e;font-size:13px;
+  letter-spacing:.32em;animation:pulse 2s ease-in-out infinite}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="seal"><span>✦</span></div>
-    <h1>Este livro<br>ainda está lacrado</h1>
-    <p>O selo se rompe no dia certo,<br>e não antes dele.</p>
-    <div class="mark">VOLTE NA HORA</div>
+
+<div id="book">
+  <div class="leaf under" id="under"></div>
+  <div id="cast"><i></i></div>
+  <div class="leaf top" id="top"></div>
+  <div id="flipper"></div>
+</div>
+
+<div id="hud">
+  <div id="sound" role="button" aria-label="Som">
+    <svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    <svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></svg>
   </div>
+  <div id="hint">◆ deslize para virar ◆</div>
+  <div id="bar"></div>
+</div>
+
+<div id="veil"><span>CRÔNICA DOS DOIS<br>CARANGUEJOS</span></div>
+
+
+<!-- ═════════════ AS PÁGINAS ═════════════ -->
+<template id="pages">
+
+<!-- 1 · CAPA DE COURO -->
+<article><div class="sheet leather"></div>
+  <div class="tool"></div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="body mid cover">
+    <div class="rule3">✦ ✦ ✦</div>
+    <h1>Crônica<br>dos Dois<br>Caranguejos</h1>
+    <div class="crest"></div>
+    <p class="c" style="font-size:calc(var(--fs)*.82);font-style:italic;line-height:1.55">
+      colhida dos arquivos do Reino das Serras<br>e da Cidade à Beira-Mar</p>
+    <p class="c tir" style="margin-top:16px;font-size:calc(var(--fs)*.58)">
+      ✦ tiragem de um exemplar ✦</p>
+  </div>
+</article>
+
+<!-- 2 · ADVERTÊNCIA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Antes de tudo</div>
+    <h2>Advertência do Cronista</h2>
+    <p style="margin-top:9px"><span class="cap red">E</span>ste volume contém uma
+      quantidade irresponsável de verdade. Nenhuma bruxa foi consultada em sua
+      composição, nenhuma maçã foi envenenada e nenhum sapato de cristal se perdeu.</p>
+    <p>Houve, é verdade, um <b class="r">dragão</b>. Mas ele é pequeno, mora dentro de um
+      peito e cospe perguntas em vez de fogo.</p>
+    <p>O cronista declara, para os devidos fins, que não é imparcial. Foi contratado por
+      uma das partes. A outra tem direito de recurso, e provavelmente vai exercê-lo em
+      algum momento entre hoje e seis horas depois de ler isto.</p>
+    <p class="c" style="margin-top:4px;font-family:'Uncial Antiqua',serif;color:var(--gold-ink);font-size:calc(var(--fs)*.72)">
+      Que se abra o livro.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 3 · LUCCA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Dramatis Personae</div>
+    <h2>Lucca, das Terras Altas</h2>
+    <figure class="plate arco" data-slot="lucca.jpg"><div class="win2">
+      <img src="assets/fotos/lucca.jpg" alt=""><div class="tag">lucca.jpg</div></div></figure>
+    <p><span class="cap">N</span>asceu nas serras, terra de
+      neblina e de gente que fala baixo, demora a confiar e, quando confia, confia
+      inteiro. Veio ao mundo sob o signo do <b class="b">Caranguejo</b>, num vinte e dois
+      de junho, e foi para a Casa do <b class="b">Corvo</b>, onde vão os que precisam
+      entender as coisas antes de senti-las.</p>
+    <p>O que é, convenhamos, uma forma muito elaborada de chegar atrasado ao próprio
+      sentimento.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- DO OFÍCIO DELE -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Do mesmo personagem</div>
+    <h2>Do ofício de ensinar<br>metal a andar</h2>
+    <p style="margin-top:9px"><span class="cap gold">P</span>assava os dias ensinando
+      metal a se mover. Explicava a máquinas como andar, como enxergar, como decidir. Era
+      excelente nisso, e tinha diploma para provar.</p>
+    <p>Levaria um ano inteiro para descobrir que uma pessoa de carne é infinitamente mais
+      difícil de prever do que qualquer autômato.</p>
+    <p class="c sm" style="font-style:italic;margin-top:8px">E que essa era, de longe,
+      a melhor parte.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 4 · JOÃO PEDRO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Dramatis Personae</div>
+    <h2>João Pedro,<br>da Ilha do Governador</h2>
+    <figure class="plate paisagem" data-slot="joao.jpg"><div class="win2">
+      <img src="assets/fotos/joao.jpg" alt=""><div class="tag">joao.jpg</div></div></figure>
+    <p><span class="cap green">N</span>uma ilha que carrega no nome um governador que
+      ninguém jamais viu, nasceu oito dias depois o segundo <b class="v">Caranguejo</b>
+      desta história. Chamava-se <b class="r">João Pedro Pontual de São Thiago Kamura</b>,
+      e o arauto do reino precisava de duas inspirações para anunciá-lo por inteiro.</p>
+    <p>Ao lado dele, <em>Lucca Duarte Borges Ribeiro</em> soava como apelido.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 5 · O OFÍCIO DELE -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Do mesmo personagem</div>
+    <h2>Do ofício de<br>refazer rostos</h2>
+    <p style="margin-top:9px"><span class="cap gold">E</span>studou a arte de desenhar o
+      espaço onde as pessoas vivem, e acabou exercendo uma magia mais direta. Num salão
+      de espelhos, cortava, pintava, iluminava. Devolvia gente ao espelho em versão
+      melhorada.</p>
+    <p>Talvez por passar o dia inteiro lendo rostos, reconhecesse num segundo quando um
+      deles estava mentindo.</p>
+    <p>Foi para a Casa da <b class="v">Serpente</b>, e ninguém que o conheceu ficou nem um
+      pouco surpreso.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 6 · O QUE OS ARQUIVOS OMITIRAM -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Do mesmo personagem</div>
+    <h2>O que os arquivos<br>oficiais omitiram</h2>
+    <p style="margin-top:9px"><span class="cap">A</span>mava uma criatura pequena e bege,
+      capaz de se tornar oito coisas diferentes, e que passava a vida inteira sem escolher
+      nenhuma. Havia quem chamasse isso de indecisão. Lucca achava que era só ter opções
+      demais.</p>
+    <p>Venerava uma <b class="b">dobradora de água</b> da tribo do Sul, o que fazia todo
+      sentido: também ele mandava em coisas que não se seguram com a mão.</p>
+    <p>E acreditava, com uma seriedade comovente, que vampiros de duzentos anos deviam
+      frequentar o ensino médio.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 7 · OS BARDOS E A ÚNICA TAREFA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Ainda sobre ele</div>
+    <h2>Dos três bardos</h2>
+    <p style="margin-top:9px"><span class="cap red">C</span>antava com três bardos: a
+      <b class="r">Rainha Gaga</b>, o menestrel <b class="r">Jão</b> e a feiticeira
+      <b class="r">Marina</b>.</p>
+    <p>Sobre um certo príncipe pálido de outro reino, o cronista foi expressamente
+      instruído a não escrever absolutamente nada.</p>
+    <p class="c sm" style="font-style:italic;margin-top:10px">O cronista obedeceu.<br>Por ora.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- A ÚNICA TAREFA DO REINO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Ainda sobre ele</div>
+    <h2>Da única tarefa<br>do reino</h2>
+    <p style="margin-top:9px">Não temia ogro, nem altura, nem plateia. Enfrentava sem
+      pestanejar qualquer tarefa que lhe pusessem à frente, com uma única e honrosa
+      exceção, registrada aqui para que conste:</p>
+    <p class="c" style="font-family:'Uncial Antiqua',serif;color:var(--red);font-size:calc(var(--fs)*1.05);margin:6px 0 2px">
+      a louça.</p>
+    <figure class="plate oval quadrada" data-slot="louca.jpg"><div class="win2">
+      <img src="assets/fotos/louca.jpg" alt=""><div class="tag">louca.jpg</div></div></figure>
+    <p class="sm c" style="font-style:italic">Diante da pia, o herói recuava dois passos e
+      descobria compromissos urgentes em outra ala do castelo.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 8 · O ORÁCULO DE VIDRO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Primeiro</div>
+    <h2>Do Oráculo de Vidro</h2>
+    <p style="margin-top:9px"><span class="cap">E</span>ra uma vez, e não faz tanto tempo
+      assim, um rapaz das serras que desceu à <b class="b">Cidade à Beira-Mar</b> como
+      descem os viajantes: sem plano, com pouca bagagem e nenhuma expectativa digna de
+      nota.</p>
+    <p>O oráculo que os apresentou não foi espelho falante nem fada madrinha de meio
+      expediente. Foi um <b class="r">retângulo de vidro</b> que cabia no bolso e mostrava
+      rostos, um de cada vez, para que se dissesse sim ou não com o polegar.</p>
+    <p class="c" style="font-style:italic;color:var(--ink-2)">Deslize para a direita,
+      dizia a profecia.</p>
+    <p>Conversaram. E a conversa foi boa de um jeito que nenhum dos dois esperava daquele
+      tipo de feitiço.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 9 · O CONVITE RECUSADO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Primeiro</div>
+    <h2>Do convite recusado</h2>
+    <p style="margin-top:9px"><span class="cap gold">A</span>qui o cronista pede licença
+      para registrar o fato mais engraçado de toda esta história, e pede também que o
+      leitor guarde bem a informação, porque ela volta no capítulo quarto.</p>
+    <p><b class="r">João Pedro propôs que se encontrassem.</b></p>
+    <p>E Lucca, o rapaz das serras, o mesmo que atravessaria um oceano por ele um ano
+      depois, o mesmo que cruzaria meio mundo para vê-lo num salão numa segunda-feira
+      qualquer, respondeu que <em>não</em>.</p>
+    <p class="c sm" style="font-style:italic;margin-top:6px">
+      Ninguém neste livro tem o direito de julgar a demora do outro.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 10 · O MAR SE FECHA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Segundo</div>
+    <h2>Do Reino de Gelo<br>e Relógios</h2>
+    <p style="margin-top:9px"><span class="cap green">T</span>oda história de
+      encantamento tem um momento em que alguém precisa ir embora, e nesta ele veio com
+      número de assento e franquia de bagagem.</p>
+    <p>O rapaz das serras voltou ao <b class="b">Reino do Norte</b>: montanhas brancas,
+      relógios que jamais erram, trens que chegam no minuto exato em que prometeram
+      chegar. Um lugar onde absolutamente tudo funciona.</p>
+    <p>Diga-se em favor do reino que ele é lindo. Diga-se contra que é frio de um jeito
+      que nenhum casaco resolve, e a saudade descobriu isso muito antes do inverno.</p>
+    <p class="c" style="margin-top:6px;font-family:'Uncial Antiqua',serif;color:var(--blue);font-size:calc(var(--fs)*.84)">
+      O mar se fechou como se fecha uma porta.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 11 · O ESPELHO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Terceiro</div>
+    <h2>Do Espelho, e do que<br>nele apareceu</h2>
+    <p style="margin-top:9px"><span class="cap">M</span>as a conversa não parou com o
+      avião. E foi então, com um oceano no meio, que os dois começaram a descobrir a
+      coisa mais improvável de todas.</p>
+    <p>Gostavam das mesmas histórias. Riam das mesmas bobagens. Tinham o mesmo jeito
+      esquisito de reagir às coisas, o mesmo mês de nascimento, o mesmo signo de casca
+      dura e miolo mole.</p>
+    <p>Um oráculo de vidro havia sorteado dois desconhecidos em pontos opostos do
+      planeta, e os dois eram, em quase tudo que importava, a mesma pessoa escrita com
+      caligrafias diferentes.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 12 · UM ANO DE CARTAS -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Terceiro</div>
+    <h2>Do Feitiço da Distância,<br>que durou um ano</h2>
+    <p style="margin-top:9px"><span class="cap red">A</span>qui está a parte longa. A
+      parte que ninguém conta nos livros, porque nos livros o herói viaja um ano inteiro
+      e o cronista resolve tudo numa frase.</p>
+    <p>Foi um ano. Um ano de verdade, com trezentos e tantos dias dentro.</p>
+    <p>Trocaram <b class="b">cartas mágicas</b>, dessas que atravessam o oceano em menos
+      tempo do que leva para a gente se arrepender de tê-las mandado. Quase todos os
+      dias. Bom dia de um lado quando ainda era madrugada do outro.</p>
+    <p>Coisas de tamanho ridículo: o que comeram, quem foi insuportável no trabalho, um
+      cachorro visto na rua.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 13 · MIL BOBAGENS -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body mid">
+    <div class="kicker">Do que sustenta um feitiço</div>
+    <p style="margin-top:10px">E foi exatamente esse acúmulo de bobagens, e não os
+      grandes gestos, que manteve tudo de pé.</p>
+    <p style="margin-top:10px">Porque é assim que funciona.</p>
+    <p class="c" style="margin:18px 0 4px;font-family:'Uncial Antiqua',serif;color:var(--red);font-size:calc(var(--fs)*.95);line-height:1.5">
+      Ninguém fica um ano<br>por causa de uma declaração.</p>
+    <p class="c" style="font-family:'Uncial Antiqua',serif;color:var(--gold-ink);font-size:calc(var(--fs)*.95);line-height:1.5">
+      Fica-se um ano por causa<br>de mil bobagens.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 14 · O GRANDE OBSTÁCULO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Terceiro</div>
+    <h2>Do Grande Obstáculo,<br>que não era o oceano</h2>
+    <p style="margin-top:9px"><span class="cap gold">S</span>eria elegante dizer que o
+      único inimigo desta história foi a distância. Seria elegante e seria mentira.</p>
+    <p>O verdadeiro obstáculo era bem mais sutil, e o cronista faz questão de descrevê-lo
+      com precisão, porque a versão popular do caso é injusta com o acusado.</p>
+    <p><b class="r">João Pedro jamais leu uma carta e deixou de responder.</b> Isso ele
+      nunca fez, e o cronista consigna a informação em favor dele.</p>
+    <p>O problema era anterior. As cartas chegavam e ficavam ali, fechadas, aguardando
+      serem <em>abertas</em>, às vezes por um tempo que já não se mede em horas. Parte
+      disso era culpa do salão, que não dá trégua a ninguém. A outra parte segue sem
+      explicação conhecida, e nem o interessado sabe qual é.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 15 · VISUALIZADO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Terceiro</div>
+    <h2>Da retaliação, e das<br>chamadas não atendidas</h2>
+    <p style="margin-top:9px"><span class="cap">O</span> cronista informa, com pesar, que
+      a parte ofendida não reagiu a nada disso com maturidade.</p>
+    <p>Sempre que uma carta demorava demais para ser aberta, o rapaz das serras
+      simplesmente desaparecia. Dois dias. Três. Sem aviso e sem explicação, com a
+      serenidade de quem tem certeza absoluta de estar sendo muito sutil.</p>
+    <p>Havia ainda a questão das chamadas. Lucca gosta de chamadas. Gosta especialmente
+      das de vídeo. Ligava com frequência.</p>
+    <p>João Pedro não gosta de chamadas, e gosta menos ainda de combinar uma com
+      antecedência, o que reduz consideravelmente o repertório de soluções disponíveis.
+      Num ano inteiro, aconteceram pouquíssimas.</p>
+    <p class="c sm" style="font-style:italic">E nenhuma delas, registre-se, começou com
+      ele atendendo.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 16 · AS PEQUENAS GUERRAS -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Terceiro</div>
+    <h2>Das pequenas guerras</h2>
+    <p style="margin-top:9px"><span class="cap green">H</span>ouve brigas. O cronista se
+      recusa a fingir que não houve, porque um ano inteiro sem uma única desavença não
+      seria paixão, seria protocolo diplomático.</p>
+    <p>Foram guerras pequenas, dessas travadas por escrito e em fuso horário trocado, que
+      é o pior lugar do mundo para brigar: você manda a farpa e vai dormir, e o outro
+      acorda com ela.</p>
+    <p>Todas terminaram do mesmo jeito. Alguém cedia primeiro, e nenhum dos dois se
+      lembra mais de qual foi o motivo. É o melhor destino possível para uma briga.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 17 · O DRAGÃO PEQUENO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Terceiro</div>
+    <h2>Do dragão pequeno</h2>
+    <p style="margin-top:9px"><span class="cap red">M</span>as o cronista, que é parcial e
+      não é desonesto, precisa agora contar a outra metade daquela história das mensagens.</p>
+    <p>Havia um <b class="r">dragão pequeno</b> morando no peito do rapaz da ilha. Não
+      cuspia fogo. Cuspia perguntas. E quem já dividiu a cama com um bicho desses sabe
+      que responder uma mensagem simples pode custar mais coragem do que enfrentar um
+      exército inteiro.</p>
+    <p>O que parecia demora era, quase sempre, um caranguejo esperando a maré baixar para
+      poder sair da casca.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 18 · SÓ VONTADE -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body mid">
+    <p>E o rapaz das serras, que passara a vida achando que entender vinha antes de
+      sentir, aprendeu naquele ano a coisa mais difícil de todo o seu currículo:
+      <b class="b">esperar sem cobrar</b>.</p>
+    <p style="margin-top:12px">Gostar de alguém de longe não é uma versão diminuída de
+      gostar. É a versão sem nenhuma vantagem. Sem esbarrão no corredor, sem cheiro, sem
+      mão, sem sorte.</p>
+    <p class="c" style="margin:20px 0 6px;font-family:'Uncial Antiqua',serif;color:var(--red);font-size:calc(var(--fs)*1.3)">
+      Só vontade.</p>
+    <p class="c" style="font-family:'Uncial Antiqua',serif;color:var(--gold-ink);font-size:calc(var(--fs)*.82)">
+      E a vontade aguentou.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 19 · DIA PRIMEIRO: O SALÃO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia primeiro</div>
+    <h2>Do salão de espelhos</h2>
+    <p style="margin-top:9px"><span class="cap">U</span>m ano depois, o oceano abriu de
+      novo. E repare no que o rapaz das serras fez com o primeiro dia inteiro que tinha
+      na Cidade à Beira-Mar.</p>
+    <p>Não foi à praia. Não foi ao mirante. Foi ao <b class="b">salão</b>, no meio do
+      expediente, ver trabalhar o rapaz que um ano antes ele havia recusado.</p>
+    <p class="c sm" style="font-style:italic;margin-top:6px">
+      Nove mil quilômetros para ver alguém cortar cabelo.</p>
+    <p>O cronista considera esta a declaração mais bem escrita de todo o volume, e
+      observa que nela não foi usada uma única palavra.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 20 · O LITÍGIO DA ALTURA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body mid">
+    <div class="kicker">Capítulo Quarto · Questão incidental</div>
+    <h2>Do litígio da altura</h2>
+    <p style="margin-top:12px">Durante um ano inteiro, por escrito, o rapaz da ilha
+      sustentou com absoluta convicção que <b class="r">não</b> era o mais baixo dos
+      dois.</p>
+    <p>Argumentou. Apresentou provas. Contestou medições.</p>
+    <p class="c" style="margin-top:16px;font-family:'Uncial Antiqua',serif;color:var(--blue);font-size:calc(var(--fs)*.9);line-height:1.5">
+      A tese caiu em três segundos,<br>na primeira vez que<br>ficaram lado a lado.</p>
+    <p class="c sm" style="margin-top:14px;font-style:italic">O cronista guarda a
+      sentença, que segue transitada em julgado.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 21 · DIA SEGUNDO: UMA HORA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia segundo</div>
+    <h2>Da hora mais curta<br>já registrada</h2>
+    <p style="margin-top:9px"><span class="cap gold">S</span>aíram à noite. Tiveram
+      exatamente uma hora, talvez um pouco menos, e depois o rapaz das serras precisou ir
+      embora.</p>
+    <p>Uma hora, depois de um ano.</p>
+    <p>O cronista pesquisou nos arquivos do reino e não encontrou registro de nenhuma
+      hora que tenha passado tão depressa, nem de nenhuma outra que tenha deixado tanta
+      gente insatisfeita.</p>
+    <p class="c sm" style="font-style:italic">Ficou combinado, sem que ninguém combinasse
+      nada, que aquilo não podia ficar assim.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 22 · DIA TERCEIRO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia terceiro</div>
+    <h2>Dos bares, da pizza<br>e do que enfim aconteceu</h2>
+    <p style="margin-top:9px"><span class="cap red">N</span>a noite seguinte houve tempo.
+      Houve bares, houve rua, houve uma pizzaria, e houve conversa daquelas que só
+      existem quando duas pessoas pararam de ter pressa.</p>
+    <p>E foi nessa noite que a história finalmente aconteceu, depois de um ano inteiro de
+      ensaio por escrito.</p>
+    <p>Depois cada um foi para o seu canto, ele para casa e o outro para o hotel, o que o
+      cronista registra apenas para deixar claro que ninguém ali tinha a menor ideia do
+      que estava fazendo.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 23 · DIA QUARTO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia quarto</div>
+    <h2>Da cerimônia<br>dos dois reinos</h2>
+    <p><span class="cap">A</span>ssistiram, cada um em sua roda de amigos, à cerimônia em
+      que dois reinos disputavam uma bola. Depois um subiu a um terraço e o outro foi a
+      uma destilaria, cada qual com os seus, e no fim da noite se encontraram de novo, na
+      hora exata em que haviam combinado que se encontrariam.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- DIA QUARTO, PARTE II: A FAÇANHA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body mid">
+    <div class="kicker">Capítulo Quarto · Dia quarto</div>
+    <h2>Da façanha</h2>
+    <p style="margin-top:12px">Convém agora esclarecer uma coisa a respeito do rapaz da
+      ilha. Ele não dorme fora de casa. <em>Notoriamente</em> não dorme fora de casa.
+      Tem por princípio inegociável dormir na própria cama, e sustenta esse princípio com
+      mais firmeza do que sustentou a tese da altura.</p>
+    <p style="margin-top:10px">Naquela noite ele passou em casa somente para buscar as
+      suas coisas.</p>
+    <p class="c sm" style="font-style:italic;margin-top:-2px">Registre-se, para a
+      história, que acabou não pegando nada.</p>
+    <p class="c" style="margin:16px 0 4px;font-family:'Uncial Antiqua',serif;color:var(--red);font-size:calc(var(--fs)*.95);line-height:1.5">
+      Foi a primeira noite dos dois,<br>e foi maravilhosa.</p>
+    <p class="c sm" style="font-style:italic">Consta nos anais do reino como façanha.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- DIA QUINTO, PARTE I: O PRESENTE -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia quinto</div>
+    <h2>Da efígie da<br>dobradora de água</h2>
+    <p style="margin-top:9px"><span class="cap gold">O</span> dia começou com os dois
+      tomando café da manhã juntos, e foi ali que o rapaz das serras entregou o presente
+      de aniversário.</p>
+    <p>Era uma efígie de tamanho francamente exagerado da <b class="b">dobradora de
+      água</b> da tribo do Sul, aquela mesma que ele venerava desde criança.</p>
+    <p>O cronista observa que presentear alguém com a própria heroína, em escala
+      considerável, é um gesto que dispensa qualquer discurso de acompanhamento. Foi
+      exatamente por isso que não houve discurso nenhum.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- DIA QUINTO, PARTE II: A MURETA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia quinto</div>
+    <h2>Da mureta,<br>e da hora sem pressa</h2>
+    <figure class="plate" data-slot="urca.jpg"><div class="win2">
+      <img src="assets/fotos/urca.jpg" alt=""><div class="tag">urca.jpg</div></div></figure>
+    <p><span class="cap red">A</span> noite foram até a beira da água e sentaram na mureta, que é onde aquela cidade
+      guarda as conversas que não cabem em lugar fechado. Ficaram ali, olhando o mar e
+      falando besteira, por um tempo que nenhum dos dois soube medir.</p>
+    <p>Depois pizza, outra vez, porque o cardápio desta história é modesto e sabe o que
+      funciona. E depois o hotel, uma série na tela e chocolate trazido do Reino do
+      Norte, que é a única coisa realmente boa que aquele reino de gelo exporta.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 25 · DIA SEXTO: A FESTA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia sexto</div>
+    <h2>Da festa de junho</h2>
+    <figure class="plate chanfro" data-slot="beijo.jpg" style="--ar:1018/1400"><div class="win2">
+      <img src="assets/fotos/beijo.jpg" alt=""><div class="tag">beijo.jpg</div></div></figure>
+    <p><span class="cap green">H</span>ouve então a grande festa de junho, a qual, por
+      razões que esta crônica não conseguiu apurar, foi realizada em julho.</p>
+    <p>Foi armada pelos vizinhos do bairro dele, com fogueira, bandeirinha, música alta,
+      comida boa e bebida ainda melhor. E havia, no meio do arraial, uma barraca cuja
+      única função no mundo é cobrar por aquilo que os dois já vinham fazendo de graça.</p>
+    <p class="c sm" style="font-style:italic">Sendo festa de vizinho, não cobrou nada.
+      Os dois aproveitaram assim mesmo, e está tudo fotografado.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 26 · A MÃE DELE -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto</div>
+    <h2>Da corte reunida</h2>
+    <figure class="plate chanfro" data-slot="mae.jpg"><div class="win2">
+      <img src="assets/fotos/mae.jpg" alt=""><div class="tag">mae.jpg</div></div></figure>
+    <p><span class="cap">N</span>aquela mesma noite o rapaz das serras conheceu a corte
+      inteira: os amigos, as amigas e, acima de todos eles, a
+      <b class="r">mãe</b> do rapaz da ilha.</p>
+    <p>Deram-se muito bem. Cantaram juntos, e cantaram bastante.</p>
+    <p>O cronista registra, com o rigor que o cargo lhe exige, que das músicas cantadas
+      naquela noite o rapaz da ilha não conhecia absolutamente nenhuma.</p>
+    <p class="c sm" style="font-style:italic">Uma vergonha para a Casa da Serpente.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 27 · DIA SÉTIMO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia sétimo</div>
+    <h2>Do torneio de cartas,<br>e do último dia</h2>
+    <p style="margin-top:9px"><span class="cap gold">O</span> último dia começou com o
+      rapaz da ilha adoecendo, o que o cronista atribui menos a vírus e mais ao fato de
+      que o corpo dele sabia perfeitamente o que ia acontecer à tarde.</p>
+    <figure class="plate" data-slot="uber.jpg"><div class="win2">
+      <img src="assets/fotos/uber.jpg" alt=""><div class="tag">uber.jpg</div></div></figure>
+    <p>Foram de carro até a casa dele, e o rapaz da ilha dormiu no ombro do outro no
+      caminho inteiro, o que o cronista registra como diagnóstico clínico e não como
+      ternura.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- O TORNEIO DE CARTAS -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quarto · Dia sétimo</div>
+    <h2>Do torneio de cartas</h2>
+    <p style="margin-top:9px"><span class="cap green">A</span>lmoçaram na casa dele.
+      Ficaram todos em volta da mesa, conversando e jogando cartas, e a tarde inteira
+      passou desse jeito, sem nada de extraordinário acontecendo.</p>
+    <p>Foi a melhor parte da viagem inteira. Isso não é figura de linguagem, é
+      constatação.</p>
+    <p>De todos os dias que estão neste livro, esse foi o único que se pareceu com uma
+      <b class="v">vida</b> em vez de uma visita.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 28 · O TALISMÃ -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Quinto</div>
+    <h2>Do Talismã,<br>entregue à porta</h2>
+    <p style="margin-top:9px"><span class="cap red">E</span>m toda história antiga chega
+      a hora do objeto encantado. A espada, o anel, a capa que esconde de quem olha.</p>
+    <p>Nesta, ele foi entregue na porta de casa, momentos antes da rodoviária, quando já
+      não havia tempo para dizer mais nada.</p>
+    <p>O cronista, que já leu muitos livros, informa que aquilo tem nome técnico na
+      literatura mágica. Chama-se <b class="b">talismã de proteção contra a ausência</b>,
+      e serve para ser carregado no corpo, todos os dias, num reino frio, a nove mil
+      quilômetros de quem o deu.</p>
+    <p class="c sm" style="font-style:italic">Funciona. Foi testado. Continua sendo.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 29 · O AGORA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Sexto</div>
+    <h2>Do lugar exato onde esta<br>história se encontra</h2>
+    <p style="margin-top:9px"><span class="cap green">N</span>este instante exato, o
+      rapaz das serras não está nas Terras Altas.</p>
+    <p>Passou por lá, é verdade. Casa de família, café forte, gente perguntando quando
+      ele volta e para onde, exatamente, ele acha que está indo. Ele não soube responder
+      direito, o que não surpreende ninguém que tenha chegado até esta página.</p>
+    <p>Mas agora ele voltou. Está <b class="r">aqui</b>, na Cidade à Beira-Mar, por mais
+      alguns dias, antes que o Reino do Norte cobre de volta o que é seu.</p>
+    <p class="c sm" style="font-style:italic">É por isso que este livro chegou em mãos,
+      e não por carta.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 30 · REGISTRADO COM DATA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Capítulo Sexto</div>
+    <h2>Do que vem depois,<br>que ninguém escreveu ainda</h2>
+    <p style="margin-top:10px"><span class="cap gold">D</span>aqui a poucos dias o
+      <b class="b">Reino do Norte</b> cobra o que é seu, e o oceano vai se fechar mais uma
+      vez. Sobre isso não há dúvida nenhuma, e nenhum dos dois vai fingir que há.</p>
+    <p>O que vem depois, porém, não está escrito em lugar nenhum.</p>
+    <p>O cronista foi consultado e recusou-se a prever. Observou apenas que já viu
+      histórias em condições muito piores darem muito certo, e que esta, comparada com a
+      maioria dos volumes do seu acervo, começa com uma vantagem considerável: os dois já
+      provaram que aguentam a parte difícil.</p>
+    <p class="sm">Há ainda uma palavra que não foi dita em nenhuma página deste livro. O
+      cronista sabe qual é. Não vai escrevê-la, porque não lhe cabe. Anota somente que
+      ela existe, que está disponível, e que ninguém aqui é obrigado a nada.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 31 · CONTINUA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body mid">
+    <h1 style="font-size:calc(var(--fs)*1.85);margin-bottom:8px">Continua</h1>
+    <figure class="plate arco noturna" data-slot="beijo-escuro.jpg"><div class="win2">
+      <img src="assets/fotos/beijo-escuro.jpg" alt=""><div class="tag">beijo-escuro.jpg</div></div></figure>
+    <p>Aqui termina a parte da história que já aconteceu. O resto não está escrito, o que
+      é uma excelente notícia: significa que ainda dá para escolher como vai ser.</p>
+    <p style="margin-top:8px">Nenhum dos dois sabe direito como se faz. Vão descobrir
+      juntos, provavelmente errando bastante, provavelmente rindo mais do que deviam.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- O RETRATO CONJURADO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body">
+    <div class="kicker">Peça avulsa dos arquivos</div>
+    <h2>Do retrato que ainda<br>não foi tirado</h2>
+    <figure class="plate noturna" data-slot="retrato.jpg" style="--ar:933/1400"><div class="win2">
+      <img src="assets/fotos/retrato.jpg" alt=""><div class="tag">retrato.jpg</div></div></figure>
+    <p><span class="cap gold">E</span>ste retrato não foi tirado. Foi <b class="r">encomendado</b>,
+      e não pelo cronista: foi o próprio rapaz da ilha quem pediu a uma máquina que
+      imaginasse os dois numa noite que ainda não aconteceu, e depois mandou a imagem
+      pelo mar, do jeito que se mandavam as cartas.</p>
+    <p class="c sm" style="font-style:italic">Ninguém encomenda o retrato de uma noite
+      que não aconteceu por acaso.</p>
+  </div>
+  <div class="folio" data-auto></div>
+</article>
+
+<!-- 32 · A ÚLTIMA -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body mid">
+    <div class="kicker">Uma última coisa,<br>para constar em ata</div>
+    <p class="c sm" style="font-style:italic;margin-top:16px">
+      se você levou mais de seis horas<br>para chegar até esta página,<br>
+      o cronista não está nem<br>um pouco surpreso.</p>
+    <p class="c" style="margin-top:28px;font-family:'Uncial Antiqua',serif;color:var(--red);font-size:calc(var(--fs)*1.15);line-height:1.4">
+      Feliz por<br>você existir.</p>
+    <p class="c" style="margin-top:24px;font-family:'Uncial Antiqua',serif;color:var(--gold-ink);font-size:calc(var(--fs)*.9)">
+      Lucca
+    </p>
+  </div>
+  <div class="folio">✦</div>
+</article>
+
+<!-- 33 · COLOFÃO -->
+<article><div class="sheet"></div>
+  <div class="band t"></div><div class="band b"></div><div class="rule l"></div><div class="rule r"></div>
+  <div class="body mid">
+    <div class="kicker">Colofão</div>
+    <p class="c sm" style="margin-top:12px;line-height:1.75">
+      Este volume foi composto<br>nas Terras Altas,<br>em pergaminho digital,<br>
+      por um cronista sem<br>imparcialidade nenhuma,<br>
+      para ser lido por uma<br>única pessoa<br>na Ilha do Governador.</p>
+    <p class="c" style="margin-top:18px;font-family:'Uncial Antiqua',serif;color:var(--red);font-size:calc(var(--fs)*.82)">
+      Tiragem: 1 exemplar.</p>
+    <p class="c sm" style="margin-top:14px;font-style:italic">
+      Não há segunda edição prevista,<br>porque não há segunda<br>pessoa prevista.</p>
+    <p class="c" style="margin-top:20px;color:var(--gold-ink);font-family:'Uncial Antiqua',serif;font-size:calc(var(--fs)*.7)">✦</p>
+  </div>
+  <div class="folio">fim</div>
+</article>
+
+</template>
+
 <script>
-for(let i=0;i<16;i++){
-  const d=document.createElement('div'); d.className='mote';
-  const s=1+Math.random()*2;
-  d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;`+
-    `animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;
-  document.body.appendChild(d);
+(function(){
+'use strict';
+
+/* ══════════════ AJUSTES DO EFEITO ══════════════ */
+const T = { speed:1000, bend:0.93, lift:22 };
+const N = 16;
+/* ═══════════════════════════════════════════════ */
+
+const book=document.getElementById('book'), elTop=document.getElementById('top'),
+      elUnder=document.getElementById('under'), flipper=document.getElementById('flipper'),
+      cast=document.getElementById('cast'), castI=cast.querySelector('i'),
+      hint=document.getElementById('hint'), bar=document.getElementById('bar'),
+      veil=document.getElementById('veil'), tpl=document.getElementById('pages');
+
+if(location.search.indexOf('edit')>=0) document.body.classList.add('edit');
+
+let html=[], fs=[], idx=0, W=0, sw=0, strips=[];
+
+/* ═══ FOTOS ═══ testa cada arquivo antes de montar o livro. Sem a foto, a
+   moldura vira painel decorativo, sem buraco nem imagem quebrada. */
+function checkPhotos(){
+  const figs=[...tpl.content.querySelectorAll('.plate')];
+  return Promise.all(figs.map(fig=>new Promise(res=>{
+    const img=fig.querySelector('img');
+    if(!img||!img.getAttribute('src')){ fig.classList.add('empty'); return res(); }
+    const p=new Image();
+    p.onload =()=>{ img.setAttribute('src',p.src); res(); };
+    p.onerror=()=>{ fig.classList.add('empty'); img.remove(); res(); };
+    p.src=img.getAttribute('src');
+    setTimeout(()=>{ if(!p.complete){ fig.classList.add('empty'); if(img.parentNode) img.remove(); res(); } },6000);
+  })));
 }
+
+/* ═══ AUTO-AJUSTE ═══ cada página é medida fora da tela e o corpo do texto
+   desce por busca binária até caber de fato. Nenhuma página corta. */
+function autofit(){
+  const m=document.createElement('div');
+  m.className='leaf';
+  m.style.cssText=`position:absolute;left:-99999px;top:0;width:${book.clientWidth}px;height:${book.clientHeight}px;visibility:hidden`;
+  document.body.appendChild(m);
+  fs=html.map(h=>{
+    m.innerHTML=h;
+    const b=m.querySelector('.body'); if(!b) return 17;
+    const fits=px=>{ m.style.setProperty('--fs',px+'px');
+                     return b.scrollHeight<=b.clientHeight+0.5; };
+    if(fits(17)) return 17;
+    let lo=11, hi=17;
+    for(let k=0;k<5;k++){ const mid=(lo+hi)/2; if(fits(mid)) lo=mid; else hi=mid; }
+    return Math.round(lo*10)/10;
+  });
+  m.remove();
+}
+
+/* ═══ TIRAS ═══ */
+function buildStrips(){
+  flipper.innerHTML=''; strips=[];
+  for(let i=0;i<N;i++){
+    const s=document.createElement('div'); s.className='strip';
+    const f=document.createElement('div'); f.className='face front';
+    const b=document.createElement('div'); b.className='face back';
+    const fc=document.createElement('div');fc.className='clip';
+    const fw=document.createElement('div');fw.className='win';
+    const fsh=document.createElement('div');fsh.className='shade';
+    const bsh=document.createElement('div');bsh.className='shade';
+    if(i===0)  { fc.style.borderRadius='3px 0 0 3px'; b.style.borderRadius='0 3px 3px 0'; }
+    if(i===N-1){ fc.style.borderRadius='0 9px 9px 0'; b.style.borderRadius='9px 0 0 9px'; }
+    fc.appendChild(fw); f.append(fc,fsh); b.appendChild(bsh); s.append(f,b);
+    flipper.appendChild(s);
+    strips.push({el:s,b,fw,fs:fsh,bs:bsh,i,ov:0});
+  }
+}
+function layout(){
+  W=book.clientWidth; sw=W/N;
+  strips.forEach(s=>{
+    /* 1.4px de sobreposição tapa as frestas de subpixel; é seguro porque a
+       folha curva sempre para o mesmo lado e a tira seguinte cobre a sobra */
+    const ov=s.ov=(s.i===N-1)?0:1.4;
+    s.el.style.width=(sw+ov)+'px';
+    s.fs.style.width=s.bs.style.width=(sw+ov)+'px';
+    s.fw.style.width=W+'px'; s.fw.style.height='100%';
+    s.fw.style.transform=`translateX(${-s.i*sw}px)`;
+    s.b.style.backgroundPositionX=(-((s.i+1)*sw)).toFixed(1)+'px';
+  });
+}
+function fillStrips(h,size){
+  strips.forEach(s=>{ s.fw.innerHTML=h; s.fw.style.setProperty('--fs',size+'px'); });
+}
+function render(){
+  elTop.innerHTML=html[idx]||'';
+  elTop.style.setProperty('--fs',(fs[idx]||17)+'px');
+  const j=idx+1<html.length?idx+1:idx;
+  elUnder.innerHTML=html[j]||'';
+  elUnder.style.setProperty('--fs',(fs[j]||17)+'px');
+  bar.style.width=(idx/(html.length-1)*100).toFixed(1)+'%';
+}
+
+/* ═══ GEOMETRIA E LUZ ═══ */
+const smooth=u=>u*u*(3-2*u);
+const shape =u=>0.34*u+0.66*smooth(u);
+function tone(deg){
+  const c=Math.abs(Math.cos(deg*Math.PI/180));
+  const t=1-Math.abs(2*c-1);       // brilho: nulo deitada, pico a ~60°, nulo de perfil
+  return { d:Math.min(.82,Math.pow(1-c,1.35)*.86), s:.30*t*t };
+}
+function apply(p){
+  p=Math.max(0,Math.min(1,p));
+  const theta=180*p, b=T.bend*Math.sin(Math.PI*p), lift=T.lift*Math.sin(Math.PI*p);
+  const ang=u=>-theta*((1-b)+b*shape(u));
+  const edge=[]; for(let j=0;j<=N;j++) edge.push(ang(j/N));
+  let chain=`translateZ(${lift.toFixed(2)}px) `, prev=0;
+  const w=sw.toFixed(2)+'px';
+  for(let i=0;i<N;i++){
+    const mid=ang((i+0.5)/N);
+    chain+=`rotateY(${(mid-prev).toFixed(3)}deg) `;
+    strips[i].el.style.transform=chain;
+    chain+=`translateX(${sw.toFixed(3)}px) `;
+    prev=mid;
+    const L=tone(edge[i]), R=tone(edge[i+1]), ov=strips[i].ov;
+    strips[i].fs.style.background=
+      `linear-gradient(90deg,rgba(255,247,226,${L.s.toFixed(3)}) 0,rgba(255,247,226,${R.s.toFixed(3)}) ${w}),`+
+      `linear-gradient(90deg,rgba(52,32,11,${L.d.toFixed(3)}) 0,rgba(52,32,11,${R.d.toFixed(3)}) ${w})`;
+    const vL=.24+.50*L.d+.13*(1-i/N), vR=.24+.50*R.d+.13*(1-(i+1)/N);
+    strips[i].bs.style.background=
+      `linear-gradient(90deg,rgba(46,28,10,${vR.toFixed(3)}) ${ov}px,rgba(46,28,10,${vL.toFixed(3)}) ${(sw+ov).toFixed(2)}px)`;
+  }
+  const s=Math.sin(Math.PI*p), reach=22+62*p;
+  cast.style.opacity=s.toFixed(3);
+  castI.style.background=
+    `linear-gradient(100deg, rgba(38,23,7,${(.52*s+.12).toFixed(3)}) 0%,`+
+    ` rgba(38,23,7,${(.34*s).toFixed(3)}) ${(reach*.45).toFixed(0)}%,`+
+    ` rgba(38,23,7,0) ${reach.toFixed(0)}%)`;
+}
+
+/* ═══ VIRADA ═══ */
+let dragging=false,sx=0,sy=0,st=0,prog=0,locked=null,raf=0,animating=false,dir=0;
+function beginFlip(d){
+  dir=d;
+  const src=d>0?idx:idx-1, und=d>0?idx+1:idx;
+  fillStrips(html[src],fs[src]||17);
+  elUnder.innerHTML=html[und]||'';
+  elUnder.style.setProperty('--fs',(fs[und]||17)+'px');
+  prog=d>0?0:1;
+  elTop.style.visibility='hidden';
+  flipper.classList.add('on');
+  apply(prog);
+}
+function endFlip(c){
+  if(c) idx+=dir;
+  flipper.classList.remove('on');
+  elTop.style.visibility=''; cast.style.opacity=0; dir=0; render();
+}
+const easeInOut=x=>x<0.5?Math.pow(2*x,2.6)/2:1-Math.pow(2-2*x,2.6)/2;
+const easeOut  =x=>1-Math.pow(1-x,2.4);
+function animateTo(target,done,fromRest){
+  animating=true;
+  const from=prog, dist=Math.abs(target-from);
+  const ease=fromRest?easeInOut:easeOut;
+  const dur=Math.max(190,T.speed*Math.pow(dist,0.72)), t0=performance.now();
+  (function frame(t){
+    const x=Math.min(1,(t-t0)/dur);
+    prog=from+(target-from)*ease(x);
+    apply(prog);
+    if(x<1) requestAnimationFrame(frame);
+    else { animating=false; prog=target; done&&done(); }
+  })(performance.now());
+}
+function go(d){
+  if(animating) return;
+  if(d>0&&idx>=html.length-1) return;
+  if(d<0&&idx<=0) return;
+  Music.wake(); beginFlip(d);
+  animateTo(d>0?1:0,()=>endFlip(true),true);
+  hint.classList.add('gone');
+}
+book.addEventListener('pointerdown',e=>{
+  if(animating) return;
+  sx=e.clientX; sy=e.clientY; st=performance.now(); locked=null; dragging=true;
+  Music.wake();
+  if(book.setPointerCapture) try{ book.setPointerCapture(e.pointerId); }catch(_){}
+});
+book.addEventListener('pointermove',e=>{
+  if(!dragging||animating) return;
+  const dx=e.clientX-sx, dy=e.clientY-sy;
+  if(locked===null){
+    if(Math.abs(dx)<7&&Math.abs(dy)<7) return;
+    if(Math.abs(dx)<=Math.abs(dy)){ locked='dead'; return; }
+    if(dx<0&&idx<html.length-1){ locked='x'; beginFlip(+1); }
+    else if(dx>0&&idx>0)       { locked='x'; beginFlip(-1); }
+    else { locked='dead'; return; }
+    hint.classList.add('gone');
+  }
+  if(locked!=='x') return;
+  e.preventDefault();
+  const travel=W*0.78;
+  prog=Math.max(0,Math.min(1, dir>0 ? -dx/travel : 1-dx/travel));
+  if(!raf) raf=requestAnimationFrame(()=>{ raf=0; apply(prog); });
+});
+function release(e){
+  if(!dragging) return; dragging=false;
+  if(locked!=='x') return;
+  const dt=performance.now()-st, dx=e.clientX-sx;
+  const fling=dt<300&&Math.abs(dx)>40;
+  const commit=dir>0?(fling?dx<0:prog>0.30):(fling?dx>0:prog<0.70);
+  animateTo(dir>0?(commit?1:0):(commit?0:1),()=>endFlip(commit));
+}
+book.addEventListener('pointerup',release);
+book.addEventListener('pointercancel',release);
+book.addEventListener('click',e=>{
+  if(animating||locked==='x') return;
+  const r=book.getBoundingClientRect();
+  go(e.clientX-r.left>r.width*0.42?+1:-1);
+});
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') go(+1);
+  if(e.key==='ArrowLeft')  go(-1);
+});
+
+/* ═══════════════ A TRILHA ═══════════════
+   Estampie: dança medieval em 6/8, com bordão, tambor de moldura, flauta e
+   harpa. Modo dórico de ré. Composta nota por nota aqui dentro, sem arquivo
+   para baixar: abre instantâneo em 4G e não há questão de direito autoral,
+   já que o repositório é público.
+   Três passagens diferentes antes de repetir, para não cansar. */
+const Music=(function(){
+  /* barIdx e não bar: lá em cima "bar" já é a barra de progresso */
+  let ctx,master,wet,started=false,muted=false,tId=null,barIdx=0,next=0;
+  const BPM=76, E=60/BPM/3, BARLEN=E*6;      // E = colcheia do 6/8
+  const mtof=m=>440*Math.pow(2,(m-69)/12);
+  const _=null;
+
+  const MEL=[
+    [62,64,65,67,69,67],[65,64,62,64,65,64],[62,65,69,72,69,65],[67,69,67,65,64,62],
+    [69,69,72,74,72,69],[67,69,65,64,62,64],[65,67,69,72,74,72],[69,67,65,64,62, _],
+    [69,72,74,76,74,72],[69,72,69,67,65,67],[69,69,67,65,67,69],[74,72,69,67,69, _],
+    [65,67,69,67,65,64],[62,64,65,67,65,64],[62,62,65,69,72,69],[67,65,64,62, _, _]
+  ];
+  const CH=[[50,53,57],[50,53,57],[53,57,60],[50,53,57],[57,60,64],[55,59,62],[53,57,60],[50,53,57],
+            [57,60,64],[53,57,60],[55,59,62],[50,53,57],[53,57,60],[55,59,62],[50,53,57],[50,53,57]];
+  const BASS=[38,38,41,38,45,43,41,38,45,41,43,38,41,43,38,38];
+
+  function reverb(){
+    const len=Math.floor(ctx.sampleRate*1.5), b=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){ const d=b.getChannelData(c);
+      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8); }
+    const cv=ctx.createConvolver(); cv.buffer=b; return cv;
+  }
+  function flute(f,t,dur,g0){
+    const o=ctx.createOscillator(), g=ctx.createGain(), lp=ctx.createBiquadFilter();
+    const vib=ctx.createOscillator(), vg=ctx.createGain();
+    o.type='triangle'; o.frequency.value=f;
+    vib.type='sine'; vib.frequency.value=5.4; vg.gain.value=f*0.007;
+    vib.connect(vg); vg.connect(o.frequency);
+    lp.type='lowpass'; lp.frequency.value=2700;
+    o.connect(g); g.connect(lp); lp.connect(master); lp.connect(wet);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(g0,t+.024);
+    g.gain.setValueAtTime(g0,t+dur*.66);
+    g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.start(t); vib.start(t); o.stop(t+dur+.03); vib.stop(t+dur+.03);
+  }
+  function pluck(f,t,g0){
+    const o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain();
+    const lp=ctx.createBiquadFilter();
+    o.type='triangle'; o.frequency.value=f;
+    o2.type='sine'; o2.frequency.value=f*2.004;
+    const g2=ctx.createGain(); g2.gain.value=.22; o2.connect(g2); g2.connect(g);
+    lp.type='lowpass'; lp.frequency.value=3000;
+    o.connect(g); g.connect(lp); lp.connect(master); lp.connect(wet);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(g0,t+.005);
+    g.gain.exponentialRampToValueAtTime(.0008,t+1.0);
+    o.start(t); o2.start(t); o.stop(t+1.05); o2.stop(t+1.05);
+  }
+  function drone(f,t,dur){
+    const a=ctx.createOscillator(), b2=ctx.createOscillator();
+    const g=ctx.createGain(), lp=ctx.createBiquadFilter();
+    a.type='sawtooth'; a.frequency.value=f*0.998;
+    b2.type='sawtooth'; b2.frequency.value=f*1.002;
+    lp.type='lowpass'; lp.frequency.value=560;
+    a.connect(g); b2.connect(g); g.connect(lp); lp.connect(master);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(.020,t+.12);
+    g.gain.setValueAtTime(.020,t+dur-.10);
+    g.gain.linearRampToValueAtTime(0,t+dur);
+    a.start(t); b2.start(t); a.stop(t+dur+.02); b2.stop(t+dur+.02);
+  }
+  function drum(t,kind){
+    if(kind==='low'){
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(112,t);
+      o.frequency.exponentialRampToValueAtTime(47,t+.10);
+      g.gain.setValueAtTime(.30,t); g.gain.exponentialRampToValueAtTime(.001,t+.20);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t+.22);
+      return;
+    }
+    const len=Math.floor(ctx.sampleRate*0.055);
+    const b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+    const s=ctx.createBufferSource(); s.buffer=b;
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass';
+    bp.frequency.value = kind==='slap'?1800:5600; bp.Q.value=1.2;
+    const g=ctx.createGain(); g.gain.value = kind==='slap'?.15:.06;
+    s.connect(bp); bp.connect(g); g.connect(master); g.connect(wet);
+    s.start(t);
+  }
+
+  function schedule(){
+    if(!ctx || ctx.state==='closed') return;   // encerrar() pode ter zerado tudo
+                                               // entre um disparo e outro
+    while(next < ctx.currentTime + 0.8){
+      const step=barIdx%16, pass=Math.floor(barIdx/16)%3;
+      const mel=MEL[step], ch=CH[step], root=BASS[step];
+
+      drone(mtof(root),next,BARLEN*1.02);
+      drone(mtof(root+7),next,BARLEN*1.02);
+
+      drum(next,'low'); drum(next+E*3,'low');
+      drum(next+E*2,'slap'); drum(next+E*5,'slap');
+      if(pass!==1||step>3){ drum(next+E,'jingle'); drum(next+E*4,'jingle'); }
+
+      /* passagem 1 abre só com harpa e tambor: dá respiro antes de repetir */
+      const mudo = (pass===1 && step<4);
+      if(!mudo){
+        const oitava = (pass===2 && step>=8) ? 12 : 0;
+        mel.forEach((n,k)=>{ if(n!=null) flute(mtof(n+oitava), next+k*E, E*0.94, .075); });
+      }
+      for(let k=0;k<6;k+=2)
+        pluck(mtof(ch[(k/2)%3]+12), next+k*E+E*0.5, .042);
+      if(pass===2) for(let k=1;k<6;k+=2)
+        pluck(mtof(ch[((k-1)/2)%3]+24), next+k*E, .022);
+
+      next+=BARLEN; barIdx++;
+    }
+  }
+
+  function wake(){
+    if(started) return; started=true;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      ctx=new AC();
+      master=ctx.createGain(); master.gain.value=0;
+      const comp=ctx.createDynamicsCompressor();
+      master.connect(comp); comp.connect(ctx.destination);
+      wet=ctx.createGain(); wet.gain.value=.26;
+      const cv=reverb(); wet.connect(cv); cv.connect(comp);
+      if(ctx.state==='suspended') ctx.resume();
+      next=ctx.currentTime+0.12; schedule();
+      tId=setInterval(schedule,240);
+      master.gain.linearRampToValueAtTime(muted?0:.26, ctx.currentTime+2.2);
+    }catch(_){}
+  }
+  function toggle(){
+    muted=!muted;
+    if(ctx) master.gain.linearRampToValueAtTime(muted?0:.26, ctx.currentTime+.3);
+    return muted;
+  }
+
+  /* ── PARAR QUANDO A PÁGINA SAI DE CENA ──
+     Sem isto, o áudio segue tocando depois de trocar de app, bloquear a tela
+     ou fechar a janela, porque o agendador continua vivo e as notas já
+     agendadas continuam soando. No iPhone é o pior caso: ele guarda o livro
+     no bolso e a música continua. */
+  function pausar(){ if(ctx && ctx.state==='running') ctx.suspend(); }
+  function retomar(){ if(ctx && ctx.state==='suspended') ctx.resume(); }
+  function encerrar(){
+    if(tId){ clearInterval(tId); tId=null; }
+    if(ctx){ try{ ctx.close(); }catch(_){} ctx=null; }
+    started=false; barIdx=0;
+  }
+  document.addEventListener('visibilitychange',()=>{
+    document.hidden ? pausar() : retomar();
+  });
+  /* pagehide é o evento confiável no Safari do iPhone; beforeunload não é */
+  addEventListener('pagehide', encerrar);
+  addEventListener('beforeunload', encerrar);
+
+  return { wake, toggle };
+  /* PARA USAR UM MP3: apague este bloco, ponha o arquivo em
+     assets/audio/musica.mp3 e troque por um <audio loop>, chamando .play()
+     dentro de wake(). O iPhone só libera som depois do primeiro toque na
+     tela, e é por isso que wake() é chamado no primeiro gesto. */
+})();
+
+const soundBtn=document.getElementById('sound');
+soundBtn.addEventListener('click',e=>{
+  e.stopPropagation(); Music.wake();
+  soundBtn.classList.toggle('muted',Music.toggle());
+});
+soundBtn.addEventListener('pointerdown',e=>e.stopPropagation());
+
+/* ═══ POEIRA DOURADA ═══ */
+function motes(){
+  const n=matchMedia('(max-width:500px)').matches?14:22;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div'); d.className='mote';
+    const s=1+Math.random()*2.1;
+    d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;`+
+      `top:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;`+
+      `animation-delay:${-Math.random()*12}s`;
+    document.body.appendChild(d);
+  }
+}
+
+/* ═══ PARTIDA ═══ */
+/* numeração das páginas em romano, calculada na hora.
+   Assim reordenar ou inserir uma página não obriga a renumerar nada à mão. */
+function roman(n){
+  const t=[[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']];
+  let s=''; for(const [v,c] of t) while(n>=v){ s+=c; n-=v; } return s;
+}
+function boot(){
+  const arts=[...tpl.content.querySelectorAll('article')];
+  arts.forEach((a,i)=>{
+    const f=a.querySelector('.folio[data-auto]');
+    if(f) f.textContent='✦ '+roman(i)+' ✦';
+  });
+  html=arts.map(a=>a.innerHTML);
+  buildStrips(); layout(); autofit(); render(); motes();
+  requestAnimationFrame(()=>{
+    veil.classList.add('gone');
+    setTimeout(()=>veil.remove(),1600);
+  });
+}
+/* espera fontes e teste das fotos: medir antes disso daria corpos desiguais */
+Promise.all([
+  checkPhotos(),
+  (document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve()
+]).then(boot).catch(boot);
+
+let rz;
+addEventListener('resize',()=>{ clearTimeout(rz);
+  rz=setTimeout(()=>{ layout(); autofit(); render(); },220); });
+addEventListener('orientationchange',()=>setTimeout(()=>{ layout(); autofit(); render(); },350));
+
+})();
 </script>
 </body>
 </html>

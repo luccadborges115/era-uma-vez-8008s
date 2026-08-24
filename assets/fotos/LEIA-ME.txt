@@ -1,0 +1,45 @@
+FOTOS DO LIVRO
+==============
+
+Já estão todas prontas nesta pasta, rotacionadas, redimensionadas e
+comprimidas. Você não precisa mexer em nada, exceto no item que falta.
+
+  joao.jpg           pág. 4   apresentação dele (a da careta deitado)
+  louca.jpg          pág. 8   a piada da louça (a tremida)
+  uber.jpg           pág. 24  ele dormindo no seu ombro no Uber
+  urca.jpg           pág. 27  vocês dois de costas na mureta
+  beijo.jpg          pág. 28  a barraca do beijo
+  mae.jpg            pág. 29  a selfie com a mãe dele
+  beijo-escuro.jpg   pág. 34  a noturna, no "Continua"
+
+FALTA UMA
+---------
+  lucca.jpg          pág. 3   sua foto de apresentação
+
+Salve com esse nome exato, minúsculo, .jpg minúsculo. Enquanto ela não
+existir, a moldura mostra um painel decorativo e nada quebra.
+
+Combinamos que ela seja de preferência ridícula, para fazer par com a dele.
+Formato em pé funciona melhor nessa moldura.
+
+Se a foto for grande demais, reduza para uns 1200 px de largura antes de
+salvar. As outras estão todas entre 70 e 230 KB.
+
+O QUE JÁ FOI FEITO
+------------------
+- Duas fotos vinham deitadas (mae e uber). A rotação foi assada no arquivo,
+  em vez de depender do navegador honrar o EXIF.
+- A foto noturna da barraca foi clareada, e recebe no livro um tratamento
+  próprio: o véu quente e a vinheta que assentam as fotos claras no
+  pergaminho quase somem nela, senão viraria um borrão escuro.
+- A outra foto da barraca do beijo, a mais fechada, ficou de fora. Está em
+  fotos/barraca_do_beijo.jpg se você mudar de ideia.
+
+PARA VER QUAL É QUAL NO LIVRO
+-----------------------------
+Abra o endereço com ?edit no fim:
+
+  https://luccadborges115.github.io/era-uma-vez/?edit
+
+Cada moldura vazia mostra o nome de arquivo que espera. Sem o ?edit nada
+disso aparece.
