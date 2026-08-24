@@ -1294,7 +1294,7 @@ addEventListener('keydown',e=>{
    Três passagens diferentes antes de repetir, para não cansar. */
 const Music=(function(){
   /* barIdx e não bar: lá em cima "bar" já é a barra de progresso */
-  let ctx,master,wet,started=false,muted=false,tId=null,barIdx=0,next=0;
+  let ctx,master,wet,muted=false,tId=null,barIdx=0,next=0;
   const BPM=76, E=60/BPM/3, BARLEN=E*6;      // E = colcheia do 6/8
   const mtof=m=>440*Math.pow(2,(m-69)/12);
   const _=null;
@@ -1404,8 +1404,29 @@ const Music=(function(){
     }
   }
 
+  const VOL=.26;
+  let rodando=false;
+
+  /* Só arranca o agendador quando o contexto estiver REALMENTE tocando.
+     O erro anterior era agendar as notas logo depois de pedir resume(), que
+     é assíncrono: o relógio ainda estava parado no zero, então nada tocava
+     até alguma outra coisa destravar o contexto (bloquear e desbloquear a
+     tela, por exemplo). */
+  function arranca(){
+    if(!ctx || ctx.state!=='running' || rodando) return;
+    rodando=true;
+    barIdx=0; next=ctx.currentTime+0.12;
+    schedule();
+    if(tId) clearInterval(tId);
+    tId=setInterval(schedule,240);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(0, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(muted?0:VOL, ctx.currentTime+2.2);
+    if(aoLigar) aoLigar();
+  }
+
   function wake(){
-    if(started) return; started=true;
+    if(ctx){ if(ctx.state!=='running') ctx.resume().then(arranca).catch(()=>{}); return; }
     try{
       const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
       ctx=new AC();
@@ -1414,17 +1435,29 @@ const Music=(function(){
       master.connect(comp); comp.connect(ctx.destination);
       wet=ctx.createGain(); wet.gain.value=.26;
       const cv=reverb(); wet.connect(cv); cv.connect(comp);
-      if(ctx.state==='suspended') ctx.resume();
-      next=ctx.currentTime+0.12; schedule();
-      tId=setInterval(schedule,240);
-      master.gain.linearRampToValueAtTime(muted?0:.26, ctx.currentTime+2.2);
+
+      /* destrava o áudio no iPhone: um buffer de uma amostra, mudo,
+         disparado dentro do próprio gesto do usuário */
+      const b=ctx.createBuffer(1,1,ctx.sampleRate);
+      const s=ctx.createBufferSource(); s.buffer=b;
+      s.connect(ctx.destination); s.start(0);
+
+      ctx.onstatechange=()=>{ if(ctx && ctx.state==='running') arranca(); };
+      ctx.resume().then(arranca).catch(()=>{});
+      arranca();                       // caso já tenha nascido tocando
     }catch(_){}
   }
+
   function toggle(){
     muted=!muted;
-    if(ctx) master.gain.linearRampToValueAtTime(muted?0:.26, ctx.currentTime+.3);
+    if(ctx && master){
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(muted?0:VOL, ctx.currentTime+.3);
+    }
     return muted;
   }
+  let aoLigar=null;
 
   /* ── PARAR QUANDO A PÁGINA SAI DE CENA ──
      Sem isto, o áudio segue tocando depois de trocar de app, bloquear a tela
@@ -1432,11 +1465,11 @@ const Music=(function(){
      agendadas continuam soando. No iPhone é o pior caso: ele guarda o livro
      no bolso e a música continua. */
   function pausar(){ if(ctx && ctx.state==='running') ctx.suspend(); }
-  function retomar(){ if(ctx && ctx.state==='suspended') ctx.resume(); }
+  function retomar(){ if(ctx && ctx.state==='suspended') ctx.resume().catch(()=>{}); }
   function encerrar(){
     if(tId){ clearInterval(tId); tId=null; }
     if(ctx){ try{ ctx.close(); }catch(_){} ctx=null; }
-    started=false; barIdx=0;
+    rodando=false; barIdx=0;
   }
   document.addEventListener('visibilitychange',()=>{
     document.hidden ? pausar() : retomar();
@@ -1445,19 +1478,48 @@ const Music=(function(){
   addEventListener('pagehide', encerrar);
   addEventListener('beforeunload', encerrar);
 
-  return { wake, toggle };
+  return {
+    wake, toggle,
+    ligado: ()=>!!ctx,
+    tocando: ()=>rodando && ctx && ctx.state==='running',
+    estado: ()=>ctx? ctx.state : 'sem contexto',
+    aoLigar: fn=>{ aoLigar=fn; }
+  };
   /* PARA USAR UM MP3: apague este bloco, ponha o arquivo em
      assets/audio/musica.mp3 e troque por um <audio loop>, chamando .play()
      dentro de wake(). O iPhone só libera som depois do primeiro toque na
      tela, e é por isso que wake() é chamado no primeiro gesto. */
 })();
 
+/* ═══ BOTÃO DE SOM ═══
+   O botão nasce no estado mudo, porque antes do primeiro toque na tela
+   nenhum navegador deixa tocar áudio: mostrar o ícone ligado seria mentira.
+   O erro anterior era chamar wake() e toggle() no mesmo clique, o que ligava
+   e mutava na mesma ação. Agora o primeiro toque só liga. */
 const soundBtn=document.getElementById('sound');
+soundBtn.classList.add('muted');
+Music.aoLigar(()=>soundBtn.classList.remove('muted'));
+
 soundBtn.addEventListener('click',e=>{
-  e.stopPropagation(); Music.wake();
-  soundBtn.classList.toggle('muted',Music.toggle());
+  e.stopPropagation();
+  if(!Music.ligado()){ Music.wake(); return; }   // primeiro toque: só liga
+  soundBtn.classList.toggle('muted', Music.toggle());
 });
 soundBtn.addEventListener('pointerdown',e=>e.stopPropagation());
+
+/* ═══ DIAGNÓSTICO DE SOM ═══
+   Abra o endereço com ?som no fim para ver o estado do áudio na tela.
+   Serve para descobrir, no próprio celular, se o navegador liberou o som. */
+if(location.search.indexOf('som')>=0){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));'+
+    'z-index:60;background:rgba(0,0,0,.7);color:#e0b356;padding:6px 9px;border-radius:6px;'+
+    'font:11px/1.5 ui-monospace,monospace;pointer-events:none';
+  document.body.appendChild(d);
+  setInterval(()=>{
+    d.textContent='audio: '+Music.estado()+(Music.tocando()?' · tocando':' · parado');
+  },300);
+}
 
 /* ═══ POEIRA DOURADA ═══ */
 function motes(){
