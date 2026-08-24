@@ -1448,10 +1448,19 @@ const Music=(function(){
     }catch(_){}
   }
 
+  /* O iPhone e o Chrome do Android querem coisas opostas:
+       . iOS  exige que o contexto seja CRIADO dentro do gesto, senão ele
+              nasce preso em suspenso e nenhum resume o solta;
+       . Chrome costuma ignorar o primeiro resume quando ele vem no mesmo
+              instante da criação.
+     A saída que atende os dois: criar dentro do gesto (para o iOS) e tentar
+     de novo a cada gesto (para o Chrome). Um único swipe dispara touchstart,
+     pointerdown, pointerup, touchend e click, então são cinco tentativas
+     antes mesmo de a página terminar de virar. */
   function wake(){
     if(muted) return;          // mudo é mudo: nenhum gesto religa por acidente
     gestoOcorreu=true;
-    montar();
+    montar();                  // cria agora, dentro do gesto
     if(!ctx) return;
     tentativas++;
     if(ctx.state==='running'){ arranca(); return; }
@@ -1512,6 +1521,7 @@ const Music=(function(){
     tocando: ()=>rodando && ctx && ctx.state==='running',
     estado: ()=>ctx? ctx.state : 'sem contexto',
     tentativas: ()=>tentativas,
+    mudo: ()=>muted,
     aoLigar: fn=>{ aoLigar=fn; }
   };
   /* PARA USAR UM MP3: apague este bloco, ponha o arquivo em
@@ -1531,8 +1541,15 @@ Music.aoLigar(()=>soundBtn.classList.remove('muted'));
 
 soundBtn.addEventListener('click',e=>{
   e.stopPropagation();
-  if(!Music.ligado()){ Music.wake(); return; }   // primeiro toque: só liga
-  soundBtn.classList.toggle('muted', Music.toggle());
+  /* Decide pelo que está ACONTECENDO, não pela existência do contexto.
+     Era esse o erro que fazia precisar de dois toques no iPhone. */
+  if(Music.mudo()){                                    // mudo: religa
+    soundBtn.classList.toggle('muted', Music.toggle());
+  }else if(!Music.tocando()){                          // ainda não começou: só liga
+    Music.wake();
+  }else{                                               // tocando: muta
+    soundBtn.classList.toggle('muted', Music.toggle());
+  }
 });
 soundBtn.addEventListener('pointerdown',e=>e.stopPropagation());
 
@@ -1540,14 +1557,14 @@ soundBtn.addEventListener('pointerdown',e=>e.stopPropagation());
    Um único swipe dispara pointerdown, pointerup e click. Escutando os três
    (mais touchend), cada virada de página vira quatro tentativas de liberar o
    som em vez de uma. Assim que estiver tocando, os ouvintes se removem. */
-const GESTOS=['pointerdown','pointerup','touchend','click'];
+const GESTOS=['touchstart','pointerdown','pointerup','touchend','click'];
 function destravar(){
   Music.wake();
   if(Music.tocando()) GESTOS.forEach(g=>document.removeEventListener(g,destravar,true));
 }
 GESTOS.forEach(g=>document.addEventListener(g,destravar,true));
-/* monta o grafo já no carregamento, para o resume do gesto ser limpo */
-Music.montar();
+/* NADA de montar o áudio aqui. No iPhone, contexto criado fora de um gesto
+   nasce preso em suspenso. Ele é criado no primeiro toque, dentro do gesto. */
 
 /* ═══ DIAGNÓSTICO DE SOM ═══
    Abra o endereço com ?som no fim para ver o estado do áudio na tela.
