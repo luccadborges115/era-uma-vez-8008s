@@ -1413,6 +1413,10 @@ const Music=(function(){
      até alguma outra coisa destravar o contexto (bloquear e desbloquear a
      tela, por exemplo). */
   function arranca(){
+    /* gestoOcorreu é obrigatório: sem ele, um navegador que já libere áudio
+       sem interação (acontece no PC) começaria a tocar sozinho ao abrir a
+       página, o que além de bug é falta de educação. */
+    if(!gestoOcorreu || muted) return;
     if(!ctx || ctx.state!=='running' || rodando) return;
     rodando=true;
     barIdx=0; next=ctx.currentTime+0.12;
@@ -1445,6 +1449,8 @@ const Music=(function(){
   }
 
   function wake(){
+    if(muted) return;          // mudo é mudo: nenhum gesto religa por acidente
+    gestoOcorreu=true;
     montar();
     if(!ctx) return;
     tentativas++;
@@ -1460,16 +1466,26 @@ const Music=(function(){
   }
   let tentativas=0;
 
+  /* Mutar não abaixa só o volume: SUSPENDE o contexto de áudio depois do
+     fade. Assim o som para de verdade, o agendador para de gerar notas e o
+     processador descansa. Baixar o ganho para zero deixava tudo rodando por
+     trás, mudo, o que é o tipo de coisa que volta a tocar sozinha. */
   function toggle(){
     muted=!muted;
     if(ctx && master){
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-      master.gain.linearRampToValueAtTime(muted?0:VOL, ctx.currentTime+.3);
+      const t=ctx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.linearRampToValueAtTime(muted?0:VOL, t+.3);
+    }
+    if(muted){
+      setTimeout(()=>{ if(muted && ctx && ctx.state==='running') ctx.suspend(); }, 340);
+    }else if(ctx && ctx.state!=='running'){
+      ctx.resume().then(arranca).catch(()=>{});
     }
     return muted;
   }
-  let aoLigar=null;
+  let aoLigar=null, gestoOcorreu=false;
 
   /* ── PARAR QUANDO A PÁGINA SAI DE CENA ──
      Sem isto, o áudio segue tocando depois de trocar de app, bloquear a tela
