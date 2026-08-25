@@ -347,6 +347,15 @@ body.edit .plate.empty .tag{display:block;position:absolute;inset:auto 0 4px 0;
 
 <div id="veil"><span>CRÔNICA DOS DOIS<br>CARANGUEJOS</span></div>
 
+<!-- A trilha agora é ARQUIVO, não síntese ao vivo. O Safari do iPhone tem
+     regras instáveis para destravar o Web Audio, e regras simples para o
+     elemento audio: play() dentro de um gesto funciona e pronto.
+     Dois formatos porque o Safari prefere m4a e o resto prefere mp3. -->
+<audio id="trilha" loop preload="none" playsinline>
+  <source src="assets/audio/trilha.m4a" type="audio/mp4">
+  <source src="assets/audio/trilha.mp3" type="audio/mpeg">
+</audio>
+
 
 <!-- ═════════════ AS PÁGINAS ═════════════ -->
 <template id="pages">
@@ -1287,288 +1296,111 @@ addEventListener('keydown',e=>{
 });
 
 /* ═══════════════ A TRILHA ═══════════════
-   Estampie: dança medieval em 6/8, com bordão, tambor de moldura, flauta e
-   harpa. Modo dórico de ré. Composta nota por nota aqui dentro, sem arquivo
-   para baixar: abre instantâneo em 4G e não há questão de direito autoral,
-   já que o repositório é público.
-   Três passagens diferentes antes de repetir, para não cansar. */
+   Arquivo de áudio, não síntese ao vivo.
+
+   A versão anterior gerava a música nota por nota com Web Audio. Soava bem,
+   pesava zero, e não funcionava no iPhone: destravar um AudioContext no
+   Safari depende de regras que mudam conforme o momento em que o contexto é
+   criado, e nenhuma das combinações que tentei foi confiável.
+
+   O elemento <audio> tem uma regra só, e ela é estável: play() chamado
+   dentro de um gesto do usuário funciona. É isso.
+
+   A trilha é a mesma estampie, agora renderizada em 78 segundos e em loop.
+   ═══════════════════════════════════════════ */
 const Music=(function(){
-  /* barIdx e não bar: lá em cima "bar" já é a barra de progresso */
-  let ctx,master,wet,muted=false,tId=null,barIdx=0,next=0;
-  const BPM=76, E=60/BPM/3, BARLEN=E*6;      // E = colcheia do 6/8
-  const mtof=m=>440*Math.pow(2,(m-69)/12);
-  const _=null;
+  const el=document.getElementById('trilha');
+  const VOL=0.55;
+  let mudo=false, tocando=false, tentativas=0, aoLigar=null;
 
-  const MEL=[
-    [62,64,65,67,69,67],[65,64,62,64,65,64],[62,65,69,72,69,65],[67,69,67,65,64,62],
-    [69,69,72,74,72,69],[67,69,65,64,62,64],[65,67,69,72,74,72],[69,67,65,64,62, _],
-    [69,72,74,76,74,72],[69,72,69,67,65,67],[69,69,67,65,67,69],[74,72,69,67,69, _],
-    [65,67,69,67,65,64],[62,64,65,67,65,64],[62,62,65,69,72,69],[67,65,64,62, _, _]
-  ];
-  const CH=[[50,53,57],[50,53,57],[53,57,60],[50,53,57],[57,60,64],[55,59,62],[53,57,60],[50,53,57],
-            [57,60,64],[53,57,60],[55,59,62],[50,53,57],[53,57,60],[55,59,62],[50,53,57],[50,53,57]];
-  const BASS=[38,38,41,38,45,43,41,38,45,41,43,38,41,43,38,38];
+  if(el){ el.volume=0; el.loop=true; }
 
-  function reverb(){
-    const len=Math.floor(ctx.sampleRate*1.5), b=ctx.createBuffer(2,len,ctx.sampleRate);
-    for(let c=0;c<2;c++){ const d=b.getChannelData(c);
-      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8); }
-    const cv=ctx.createConvolver(); cv.buffer=b; return cv;
-  }
-  function flute(f,t,dur,g0){
-    const o=ctx.createOscillator(), g=ctx.createGain(), lp=ctx.createBiquadFilter();
-    const vib=ctx.createOscillator(), vg=ctx.createGain();
-    o.type='triangle'; o.frequency.value=f;
-    vib.type='sine'; vib.frequency.value=5.4; vg.gain.value=f*0.007;
-    vib.connect(vg); vg.connect(o.frequency);
-    lp.type='lowpass'; lp.frequency.value=2700;
-    o.connect(g); g.connect(lp); lp.connect(master); lp.connect(wet);
-    g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(g0,t+.024);
-    g.gain.setValueAtTime(g0,t+dur*.66);
-    g.gain.exponentialRampToValueAtTime(.0008,t+dur);
-    o.start(t); vib.start(t); o.stop(t+dur+.03); vib.stop(t+dur+.03);
-  }
-  function pluck(f,t,g0){
-    const o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain();
-    const lp=ctx.createBiquadFilter();
-    o.type='triangle'; o.frequency.value=f;
-    o2.type='sine'; o2.frequency.value=f*2.004;
-    const g2=ctx.createGain(); g2.gain.value=.22; o2.connect(g2); g2.connect(g);
-    lp.type='lowpass'; lp.frequency.value=3000;
-    o.connect(g); g.connect(lp); lp.connect(master); lp.connect(wet);
-    g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(g0,t+.005);
-    g.gain.exponentialRampToValueAtTime(.0008,t+1.0);
-    o.start(t); o2.start(t); o.stop(t+1.05); o2.stop(t+1.05);
-  }
-  function drone(f,t,dur){
-    const a=ctx.createOscillator(), b2=ctx.createOscillator();
-    const g=ctx.createGain(), lp=ctx.createBiquadFilter();
-    a.type='sawtooth'; a.frequency.value=f*0.998;
-    b2.type='sawtooth'; b2.frequency.value=f*1.002;
-    lp.type='lowpass'; lp.frequency.value=560;
-    a.connect(g); b2.connect(g); g.connect(lp); lp.connect(master);
-    g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(.020,t+.12);
-    g.gain.setValueAtTime(.020,t+dur-.10);
-    g.gain.linearRampToValueAtTime(0,t+dur);
-    a.start(t); b2.start(t); a.stop(t+dur+.02); b2.stop(t+dur+.02);
-  }
-  function drum(t,kind){
-    if(kind==='low'){
-      const o=ctx.createOscillator(), g=ctx.createGain();
-      o.type='sine'; o.frequency.setValueAtTime(112,t);
-      o.frequency.exponentialRampToValueAtTime(47,t+.10);
-      g.gain.setValueAtTime(.30,t); g.gain.exponentialRampToValueAtTime(.001,t+.20);
-      o.connect(g); g.connect(master); o.start(t); o.stop(t+.22);
-      return;
-    }
-    const len=Math.floor(ctx.sampleRate*0.055);
-    const b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0);
-    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
-    const s=ctx.createBufferSource(); s.buffer=b;
-    const bp=ctx.createBiquadFilter(); bp.type='bandpass';
-    bp.frequency.value = kind==='slap'?1800:5600; bp.Q.value=1.2;
-    const g=ctx.createGain(); g.gain.value = kind==='slap'?.15:.06;
-    s.connect(bp); bp.connect(g); g.connect(master); g.connect(wet);
-    s.start(t);
+  function fade(para,ms){
+    if(!el) return;
+    const de=el.volume, t0=performance.now();
+    (function passo(t){
+      const x=Math.min(1,(t-t0)/ms);
+      el.volume=Math.max(0,Math.min(1, de+(para-de)*x));
+      if(x<1) requestAnimationFrame(passo);
+    })(t0);
   }
 
-  function schedule(){
-    if(!ctx || ctx.state==='closed') return;   // encerrar() pode ter zerado tudo
-                                               // entre um disparo e outro
-    while(next < ctx.currentTime + 0.8){
-      const step=barIdx%16, pass=Math.floor(barIdx/16)%3;
-      const mel=MEL[step], ch=CH[step], root=BASS[step];
-
-      drone(mtof(root),next,BARLEN*1.02);
-      drone(mtof(root+7),next,BARLEN*1.02);
-
-      drum(next,'low'); drum(next+E*3,'low');
-      drum(next+E*2,'slap'); drum(next+E*5,'slap');
-      if(pass!==1||step>3){ drum(next+E,'jingle'); drum(next+E*4,'jingle'); }
-
-      /* passagem 1 abre só com harpa e tambor: dá respiro antes de repetir */
-      const mudo = (pass===1 && step<4);
-      if(!mudo){
-        const oitava = (pass===2 && step>=8) ? 12 : 0;
-        mel.forEach((n,k)=>{ if(n!=null) flute(mtof(n+oitava), next+k*E, E*0.94, .075); });
-      }
-      for(let k=0;k<6;k+=2)
-        pluck(mtof(ch[(k/2)%3]+12), next+k*E+E*0.5, .042);
-      if(pass===2) for(let k=1;k<6;k+=2)
-        pluck(mtof(ch[((k-1)/2)%3]+24), next+k*E, .022);
-
-      next+=BARLEN; barIdx++;
-    }
-  }
-
-  const VOL=.26;
-  let rodando=false;
-
-  /* Só arranca o agendador quando o contexto estiver REALMENTE tocando.
-     O erro anterior era agendar as notas logo depois de pedir resume(), que
-     é assíncrono: o relógio ainda estava parado no zero, então nada tocava
-     até alguma outra coisa destravar o contexto (bloquear e desbloquear a
-     tela, por exemplo). */
-  function arranca(){
-    /* gestoOcorreu é obrigatório: sem ele, um navegador que já libere áudio
-       sem interação (acontece no PC) começaria a tocar sozinho ao abrir a
-       página, o que além de bug é falta de educação. */
-    if(!gestoOcorreu || muted) return;
-    if(!ctx || ctx.state!=='running' || rodando) return;
-    rodando=true;
-    barIdx=0; next=ctx.currentTime+0.12;
-    schedule();
-    if(tId) clearInterval(tId);
-    tId=setInterval(schedule,240);
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setValueAtTime(0, ctx.currentTime);
-    master.gain.linearRampToValueAtTime(muted?0:VOL, ctx.currentTime+2.2);
-    if(aoLigar) aoLigar();
-  }
-
-  /* Monta o grafo de áudio ainda no carregamento, sem tocar nada. Ele nasce
-     suspenso, e tudo bem: o que importa é que na hora do gesto o resume()
-     seja um pedido LIMPO. Criar o contexto e pedir resume no mesmo instante
-     é o padrão frágil, e o Chrome costuma ignorar o primeiro pedido. Era por
-     isso que a música só entrava na segunda virada de página. */
-  function montar(){
-    if(ctx) return;
-    try{
-      const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-      ctx=new AC();
-      master=ctx.createGain(); master.gain.value=0;
-      const comp=ctx.createDynamicsCompressor();
-      master.connect(comp); comp.connect(ctx.destination);
-      wet=ctx.createGain(); wet.gain.value=.26;
-      const cv=reverb(); wet.connect(cv); cv.connect(comp);
-      ctx.onstatechange=()=>{ if(ctx && ctx.state==='running') arranca(); };
-    }catch(_){}
-  }
-
-  /* O iPhone e o Chrome do Android querem coisas opostas:
-       . iOS  exige que o contexto seja CRIADO dentro do gesto, senão ele
-              nasce preso em suspenso e nenhum resume o solta;
-       . Chrome costuma ignorar o primeiro resume quando ele vem no mesmo
-              instante da criação.
-     A saída que atende os dois: criar dentro do gesto (para o iOS) e tentar
-     de novo a cada gesto (para o Chrome). Um único swipe dispara touchstart,
-     pointerdown, pointerup, touchend e click, então são cinco tentativas
-     antes mesmo de a página terminar de virar. */
   function wake(){
-    if(muted) return;          // mudo é mudo: nenhum gesto religa por acidente
-    gestoOcorreu=true;
-    montar();                  // cria agora, dentro do gesto
-    if(!ctx) return;
+    if(!el || mudo || tocando) return;
     tentativas++;
-    if(ctx.state==='running'){ arranca(); return; }
-    /* buffer de uma amostra, mudo, disparado dentro do gesto: é o que
-       destrava o áudio no iPhone */
-    try{
-      const b=ctx.createBuffer(1,1,ctx.sampleRate);
-      const s=ctx.createBufferSource(); s.buffer=b;
-      s.connect(ctx.destination); s.start(0);
-    }catch(_){}
-    ctx.resume().then(arranca).catch(()=>{});
+    const p=el.play();
+    if(p && p.then){
+      p.then(()=>{ tocando=true; fade(VOL,2200); if(aoLigar) aoLigar(); })
+       .catch(()=>{});                      // bloqueado: a próxima tentativa pega
+    }else{
+      tocando=true; fade(VOL,2200); if(aoLigar) aoLigar();
+    }
   }
-  let tentativas=0;
 
-  /* Mutar não abaixa só o volume: SUSPENDE o contexto de áudio depois do
-     fade. Assim o som para de verdade, o agendador para de gerar notas e o
-     processador descansa. Baixar o ganho para zero deixava tudo rodando por
-     trás, mudo, o que é o tipo de coisa que volta a tocar sozinha. */
   function toggle(){
-    muted=!muted;
-    if(ctx && master){
-      const t=ctx.currentTime;
-      master.gain.cancelScheduledValues(t);
-      master.gain.setValueAtTime(master.gain.value, t);
-      master.gain.linearRampToValueAtTime(muted?0:VOL, t+.3);
+    mudo=!mudo;
+    if(!el) return mudo;
+    if(mudo){
+      fade(0,300);
+      setTimeout(()=>{ if(mudo) el.pause(); },320);
+      tocando=false;
+    }else{
+      const p=el.play();
+      if(p && p.then) p.then(()=>{ tocando=true; fade(VOL,300); }).catch(()=>{});
+      else { tocando=true; fade(VOL,300); }
     }
-    if(muted){
-      setTimeout(()=>{ if(muted && ctx && ctx.state==='running') ctx.suspend(); }, 340);
-    }else if(ctx && ctx.state!=='running'){
-      ctx.resume().then(arranca).catch(()=>{});
-    }
-    return muted;
+    return mudo;
   }
-  let aoLigar=null, gestoOcorreu=false;
 
-  /* ── PARAR QUANDO A PÁGINA SAI DE CENA ──
-     Sem isto, o áudio segue tocando depois de trocar de app, bloquear a tela
-     ou fechar a janela, porque o agendador continua vivo e as notas já
-     agendadas continuam soando. No iPhone é o pior caso: ele guarda o livro
-     no bolso e a música continua. */
-  function pausar(){ if(ctx && ctx.state==='running') ctx.suspend(); }
-  function retomar(){ if(ctx && ctx.state==='suspended') ctx.resume().catch(()=>{}); }
-  function encerrar(){
-    if(tId){ clearInterval(tId); tId=null; }
-    if(ctx){ try{ ctx.close(); }catch(_){} ctx=null; }
-    rodando=false; barIdx=0;
-  }
+  /* fora de cena: pausa. Volta a tocar sozinha quando a página reaparece,
+     desde que o usuário não tenha mutado. */
   document.addEventListener('visibilitychange',()=>{
-    document.hidden ? pausar() : retomar();
+    if(!el) return;
+    if(document.hidden){ el.pause(); }
+    else if(!mudo && tocando){ el.play().catch(()=>{}); }
   });
-  /* pagehide é o evento confiável no Safari do iPhone; beforeunload não é */
-  addEventListener('pagehide', encerrar);
-  addEventListener('beforeunload', encerrar);
+  addEventListener('pagehide',()=>{ if(el){ el.pause(); tocando=false; } });
 
   return {
-    wake, toggle, montar,
-    ligado: ()=>!!ctx,
-    tocando: ()=>rodando && ctx && ctx.state==='running',
-    estado: ()=>ctx? ctx.state : 'sem contexto',
-    tentativas: ()=>tentativas,
-    mudo: ()=>muted,
-    aoLigar: fn=>{ aoLigar=fn; }
+    wake, toggle,
+    tocando:()=>tocando && el && !el.paused,
+    mudo:()=>mudo,
+    tentativas:()=>tentativas,
+    estado:()=> !el ? 'sem elemento'
+              : el.error ? 'erro ao carregar'
+              : el.paused ? 'pausado' : 'tocando',
+    pronto:()=> el ? el.readyState : -1,
+    aoLigar:fn=>{ aoLigar=fn; }
   };
-  /* PARA USAR UM MP3: apague este bloco, ponha o arquivo em
-     assets/audio/musica.mp3 e troque por um <audio loop>, chamando .play()
-     dentro de wake(). O iPhone só libera som depois do primeiro toque na
-     tela, e é por isso que wake() é chamado no primeiro gesto. */
 })();
 
 /* ═══ BOTÃO DE SOM ═══
-   O botão nasce no estado mudo, porque antes do primeiro toque na tela
-   nenhum navegador deixa tocar áudio: mostrar o ícone ligado seria mentira.
-   O erro anterior era chamar wake() e toggle() no mesmo clique, o que ligava
-   e mutava na mesma ação. Agora o primeiro toque só liga. */
+   Nasce apagado, porque antes do primeiro toque nenhum navegador libera
+   áudio, e mostrar o ícone ligado seria mentira. Acende sozinho quando a
+   música realmente começa, inclusive se ela tiver começado por um swipe. */
 const soundBtn=document.getElementById('sound');
 soundBtn.classList.add('muted');
 Music.aoLigar(()=>soundBtn.classList.remove('muted'));
 
 soundBtn.addEventListener('click',e=>{
   e.stopPropagation();
-  /* Decide pelo que está ACONTECENDO, não pela existência do contexto.
-     Era esse o erro que fazia precisar de dois toques no iPhone. */
-  if(Music.mudo()){                                    // mudo: religa
-    soundBtn.classList.toggle('muted', Music.toggle());
-  }else if(!Music.tocando()){                          // ainda não começou: só liga
-    Music.wake();
-  }else{                                               // tocando: muta
-    soundBtn.classList.toggle('muted', Music.toggle());
-  }
+  if(Music.mudo() || Music.tocando()) soundBtn.classList.toggle('muted', Music.toggle());
+  else Music.wake();                       // ainda não começou: só liga
 });
 soundBtn.addEventListener('pointerdown',e=>e.stopPropagation());
 
 /* ═══ DESTRAVAR O ÁUDIO ═══
-   Um único swipe dispara pointerdown, pointerup e click. Escutando os três
-   (mais touchend), cada virada de página vira quatro tentativas de liberar o
-   som em vez de uma. Assim que estiver tocando, os ouvintes se removem. */
+   Um swipe dispara touchstart, pointerdown, pointerup, touchend e click.
+   Escutando os cinco, cada virada de página vira cinco tentativas de dar
+   play. Assim que estiver tocando, os ouvintes se removem. */
 const GESTOS=['touchstart','pointerdown','pointerup','touchend','click'];
 function destravar(){
   Music.wake();
   if(Music.tocando()) GESTOS.forEach(g=>document.removeEventListener(g,destravar,true));
 }
 GESTOS.forEach(g=>document.addEventListener(g,destravar,true));
-/* NADA de montar o áudio aqui. No iPhone, contexto criado fora de um gesto
-   nasce preso em suspenso. Ele é criado no primeiro toque, dentro do gesto. */
 
-/* ═══ DIAGNÓSTICO DE SOM ═══
-   Abra o endereço com ?som no fim para ver o estado do áudio na tela.
-   Serve para descobrir, no próprio celular, se o navegador liberou o som. */
+/* ═══ DIAGNÓSTICO DE SOM ═══  abra com ?som no fim do endereço */
 if(location.search.indexOf('som')>=0){
   const d=document.createElement('div');
   d.style.cssText='position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));'+
@@ -1576,8 +1408,8 @@ if(location.search.indexOf('som')>=0){
     'font:11px/1.5 ui-monospace,monospace;pointer-events:none';
   document.body.appendChild(d);
   setInterval(()=>{
-    d.textContent='audio: '+Music.estado()+(Music.tocando()?' · tocando':' · parado')
-                 +' · tentativas '+Music.tentativas();
+    d.textContent='audio: '+Music.estado()+' · carregado '+Music.pronto()+'/4'
+                 +' · tentativas '+Music.tentativas()+(Music.mudo()?' · MUDO':'');
   },300);
 }
 
@@ -1612,6 +1444,10 @@ function boot(){
   requestAnimationFrame(()=>{
     veil.classList.add('gone');
     setTimeout(()=>veil.remove(),1600);
+    /* só agora manda buscar a trilha: assim ela não disputa banda com a
+       capa e as primeiras fotos, que é o que a pessoa vê primeiro */
+    const a=document.getElementById('trilha');
+    if(a){ a.preload='auto'; a.load(); }
   });
 }
 /* espera fontes e teste das fotos: medir antes disso daria corpos desiguais */
